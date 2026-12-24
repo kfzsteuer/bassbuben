@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BassBuben, Techno-Kollektiv aus Erfurt</title>
-<meta name="description" content="BassBuben ist ein Non-Profit-Kollektiv aus Erfurt. Raves am See, in alten Hallen und in Clubs. Termine, Residents, Crew und Kontakt.">
+<title>BassBuben &amp; BassBaddies, Techno-Kollektiv aus Erfurt</title>
+<meta name="description" content="BassBuben &amp; BassBaddies sind ein Non-Profit-Kollektiv aus Erfurt. Raves am See, in alten Hallen und in Clubs, mit Awareness-Team und Platz für alle.">
 <!-- Testversion: Diese Zeile vor dem echten Livegang löschen, sonst findet Google die Seite nicht. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1c2412">
-<meta property="og:title" content="BassBuben, Techno-Kollektiv aus Erfurt">
+<meta property="og:title" content="BassBuben &amp; BassBaddies, Techno-Kollektiv aus Erfurt">
 <meta property="og:image" content="https://kfzsteuer.github.io/bassbuben/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,8 +52,9 @@ section { scroll-margin-top: 16px; }
 /* Start */
 .start { position: relative; overflow-x: clip; }
 .buehne { position: relative; height: 100svh; min-height: 560px; clip-path: inset(0); background: var(--schatten); }
-.zeichen { position: absolute; z-index: 1; left: 50%; top: calc(50% - 90px); width: min(38vw, 540px, 66svh); transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.zeichen { position: absolute; z-index: 1; left: 50%; top: calc(50% - 90px); width: min(35vw, 500px, 58svh); transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s; pointer-events: none; }
 .film.laeuft ~ .zeichen { opacity: 1; }
+.zeichen p { margin-top: 14px; color: #fff; font: 400 clamp(1.125rem, 2vw, 1.75rem)/1.1 "Special Gothic Expanded", sans-serif; text-align: center; white-space: nowrap; display: flex; justify-content: center; }
 .buehne::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(12 16 8 / .3); opacity: 0; transition: opacity .5s; }
 .buehne:has(.laeuft)::before { opacity: 1; }
 .buehne::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(16 21 9 / .72), rgb(16 21 9 / 0)); }
@@ -169,6 +170,16 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   }
 }
 
+
+/* Awareness und Inklusion */
+.awareness { background: var(--weide); color: #fff; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(32px, 4vw, 56px) 24px; padding: clamp(72px, 9vw, 128px) var(--rand); scroll-margin-top: 0; }
+.awareness h2 { grid-column: 1 / -1; font-size: clamp(1.75rem, 5.4vw, 5.25rem); line-height: 1.04; }
+.awareness .haltung { grid-column: 1 / 7; display: grid; gap: 1em; align-content: start; font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.42; }
+.awareness .hilfe { grid-column: 8 / 13; }
+.awareness .hilfe p { margin-top: 14px; }
+.awareness .knopf { margin-top: 24px; background: #fff; color: var(--schatten); }
+.awareness .knopf:hover { background: var(--laub); }
+.awareness :focus-visible { outline-color: #fff; }
 .gross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 56px 16px; border: 0; background: #000; color: #fff; overscroll-behavior: contain; }
 .gross[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
 .gross img { width: 100%; height: 100%; object-fit: contain; }
@@ -182,8 +193,8 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 
 @media (max-width: 760px) {
   .start header { padding-top: 12px; gap: 12px; }
-  .start header > a { flex: none; }
-  .start header img { width: clamp(52px, 18vw, 72px); }
+  .start header > a { display: none; }
+  nav { flex: 1; justify-content: space-between; }
   nav { gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
   .buehne { height: 74svh; min-height: 440px; }
   .zeichen { width: 62vw; top: 46%; }
@@ -191,6 +202,9 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .sticker { width: min(190px, 48vw); bottom: auto; top: calc(max(74svh, 440px) - 82px); right: 10px; }
   .anhalten { right: auto; left: var(--rand); bottom: auto; top: calc(max(74svh, 440px) - 54px); }
   .fenster { height: 70svh; }
+  .awareness { display: block; }
+  .awareness h2 { hyphens: manual; }
+  .awareness .haltung { margin: 28px 0 44px; }
   .wir { display: block; padding-top: 64px; }
   .wir .text { margin: 24px 0; }
   .abend header { display: block; }
@@ -226,11 +240,12 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <img src="img/start-breit-1440.webp" srcset="img/start-breit-960.webp 960w, img/start-breit-1440.webp 1440w" sizes="100vw" width="1440" height="810" alt="Das BassBuben-Banner hängt zwischen Weidenzweigen am See" fetchpriority="high">
     </picture>
     <video class="film" data-film="start" muted loop playsinline preload="none" aria-label="Video: schnelle Schnitte aus unseren Raves, tanzende Menge bei der Kulturkarawane, Lichtshow am Lutherstein und Katharsis bei Nacht"></video>
-    <img class="zeichen" src="img/logo-weiss.svg" width="1000" height="631" alt="">
+    <div class="zeichen"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""><p>BassBuben &amp; BassBaddies</p></div>
   </div>
   <header>
-    <a href="#termin" aria-label="BassBuben, Startseite"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""></a>
+    <a href="#termin" aria-label="BassBuben &amp; BassBaddies, Startseite"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""></a>
     <nav aria-label="Hauptmenü">
+      <a href="#awareness">Awareness</a>
       <a href="#rueckblick">Rückblick</a>
       <a href="#residents">Residents</a>
       <a href="#crew">Crew</a>
@@ -258,13 +273,27 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 </div>
 
 <section class="wir">
-  <h1>BassBuben ist ein Techno-Kollektiv aus Erfurt. Wir machen Raves am See, in alten Hallen und in Clubs.</h1>
+  <h1>BassBuben &amp;&nbsp;BassBaddies sind ein Techno-Kollektiv aus Erfurt. Wir machen Raves am See, in alten Hallen und in Clubs.</h1>
   <div class="text">
     <p>Angefangen haben wir im Juni 2025 mit einer Handvoll Leuten, einem Banner und einem Pult im Gras. Heute sind wir zu zwölft.</p>
     <p>Verdienen will daran niemand. Was reinkommt, fließt in die nächsten Raves, in Kulturprojekte und an gemeinnützige Initiativen.</p>
-    <p>Diskriminierung hat bei uns keinen Platz. Unser Awareness-Team ist auf den Raves für dich da.</p>
   </div>
   <figure><img src="img/see-pult-960.webp" srcset="img/see-pult-480.webp 480w, img/see-pult-960.webp 960w, img/see-pult-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 48vw" width="1440" height="1919" alt="Zwei DJs am Pult unter einem Sonnenschirm" loading="lazy" decoding="async"></figure>
+</section>
+
+<!-- AWARENESS UND INKLUSION -->
+<section class="awareness" id="awareness">
+  <h2>Auf unseren Raves ist Platz für alle.<br>Für Diskriminierung nicht.</h2>
+  <div class="haltung">
+    <p>BassBuben &amp;&nbsp;BassBaddies stehen für Inklusion und Awareness. Egal, woher du kommst, wen du liebst, welches Geschlecht du hast oder ob du mit einer Behinderung lebst: Du gehörst auf die Tanzfläche.</p>
+    <p>Rassismus, Sexismus, Queerfeindlichkeit und Ableismus dulden wir nicht. Nur Ja heißt Ja. Wer Grenzen überschreitet, muss gehen.</p>
+  </div>
+  <div class="hilfe">
+    <h3>Unser Awareness-Team ist für dich da</h3>
+    <p>Dir geht es nicht gut, jemand ist dir zu nah gekommen oder du hast etwas beobachtet? Sprich Tessa, Lara oder jemanden aus der Crew an. Wir hören dir zu, glauben dir und machen nichts, was du nicht willst.</p>
+    <p>Du brauchst etwas, um dabei sein zu können, zum Beispiel Infos zu Wegen, Stufen oder Toiletten? Schreib uns vorher, dann schauen wir gemeinsam, was geht.</p>
+    <a class="knopf" href="mailto:bassbuben@gmail.com?subject=Awareness">Awareness-Team schreiben</a>
+  </div>
 </section>
 
 <!-- RÜCKBLICK: drei große Abende. -->
@@ -498,7 +527,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 </section>
 
 <footer>
-  <span>© 2026 BassBuben</span>
+  <span>© 2026 BassBuben &amp; BassBaddies</span>
   <a href="https://bassbuben.org/wp-content/uploads/2026/04/Impressum-bassbuben.org3_.pdf">Impressum</a>
   <a href="https://bassbuben.org/wp-content/uploads/2026/04/Datenschutzerklaerung-bassbuben.org-1.pdf">Datenschutz</a>
 </footer>

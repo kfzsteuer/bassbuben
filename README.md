@@ -1,4 +1,4 @@
-# BassBuben Website (Testversion)
+# BassBuben & BassBaddies Website (Testversion)
 
 Live: https://kfzsteuer.github.io/bassbuben/
 
