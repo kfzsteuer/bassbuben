@@ -17,7 +17,7 @@
 @font-face { font-family: "Special Gothic Expanded"; src: url("fonts/special-gothic-expanded.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Special Gothic"; src: url("fonts/special-gothic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
-/* Farben kommen aus dem Weiden-Foto und vom Sticker. Die Farben der einzelnen Abende stehen weiter unten bei „Farben der Abende“. */
+/* Farben kommen aus dem Weiden-Foto und vom Sticker. Es gibt bewusst nur diese drei Grüntöne plus Stickergelb. */
 :root {
   --schatten: #1c2412;
   --weide: #4c581c;
@@ -45,13 +45,17 @@ section { scroll-margin-top: 16px; }
 .film { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fenster { position: relative; height: 82svh; clip-path: inset(0); background: var(--schatten); }
 .fenster > .film, .buehne > .film, .buehne picture img { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; }
-.buehne > .film { opacity: 0; transition: opacity 1.4s; }
+.buehne > .film { opacity: 0; transition: opacity .5s; }
 @media (prefers-reduced-motion: no-preference) { .buehne picture img { animation: heran 7s ease-out both; } @keyframes heran { to { transform: scale(1.05); } } }
 .buehne > .film.laeuft { opacity: 1; }
 
 /* Start */
 .start { position: relative; overflow-x: clip; }
 .buehne { position: relative; height: 100svh; min-height: 560px; clip-path: inset(0); background: var(--schatten); }
+.zeichen { position: absolute; z-index: 1; left: 50%; top: calc(50% - 90px); width: min(38vw, 540px, 66svh); transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.film.laeuft ~ .zeichen { opacity: 1; }
+.buehne::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(12 16 8 / .3); opacity: 0; transition: opacity .5s; }
+.buehne:has(.laeuft)::before { opacity: 1; }
 .buehne::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(16 21 9 / .72), rgb(16 21 9 / 0)); }
 .start header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--rand); color: #fff; }
 .start header img { width: 100px; }
@@ -103,7 +107,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .halb-halb .links a img { width: 100%; max-height: 38vh; object-fit: cover; }
 
 /* Archiv: Farbstreifen zum Aufklappen, gleiche Farben und gleicher Aufbau */
-.rueckblick > .archivkopf { background: var(--laub); padding: clamp(48px, 6vw, 84px) var(--rand) clamp(20px, 2.4vw, 32px); }
+.rueckblick > .archivkopf { background: var(--weide); color: #fff; padding: clamp(48px, 6vw, 84px) var(--rand) clamp(20px, 2.4vw, 32px); }
 details.abend { padding: 0; }
 details.abend summary { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 24px; align-items: baseline; padding: 17px var(--rand) 15px; cursor: pointer; list-style: none; }
 details.abend summary::-webkit-details-marker { display: none; }
@@ -121,19 +125,11 @@ details.abend .innen .text { max-width: 60ch; margin-bottom: 24px; }
   details.abend[open]::details-content { height: auto; }
 }
 
-/* Farben der Abende */
-#see-rave { --grund: #c3ca8c; --schrift: #1c2412; }
-#factory { --grund: #2a1440; }
-#end-of-summer { --grund: #431026; }
-#heizhaus { --grund: #171a3d; }
-#pullup { --grund: #a5c8de; --schrift: #14222c; }
-#cave { --grund: #5c0a0a; }
-#karawane { --grund: #e2bd62; --schrift: #2a1f08; }
-#daydream { --grund: #4c581c; }
-#katharsis { --grund: #0a3a2a; }
-#monoton { --grund: #10123a; }
-#jade { --grund: #1d5a45; }
-#second-floor { --grund: #7a1410; }
+/* Farben im Rückblick: abwechselnd dunkel und hell, das Archiv einheitlich */
+.abend { --grund: var(--schatten); --schrift: #fff; }
+.abend.hell { --grund: var(--laub); --schrift: var(--schatten); }
+details.abend { --grund: var(--weide); --schrift: #fff; border-top: 1px solid rgb(255 255 255 / .28); }
+details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 
 /* Residents */
 .residents { background: var(--schatten); color: #fff; padding: clamp(64px, 8vw, 112px) var(--rand); }
@@ -147,8 +143,7 @@ details.abend .innen .text { max-width: 60ch; margin-bottom: 24px; }
 .residents .hinweis { margin-top: 40px; max-width: 60ch; color: #d5dac8; }
 
 /* Crew */
-.crew { background: var(--weide); color: #fff; display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 24px; padding: clamp(72px, 9vw, 128px) var(--rand); align-items: start; }
-.crew :focus-visible { outline-color: #fff; }
+.crew { background: var(--laub); display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 24px; padding: clamp(72px, 9vw, 128px) var(--rand); align-items: start; }
 .crew h2 { grid-column: 1 / 13; }
 .crew figure { grid-column: 1 / 8; margin: 0; }
 .crew ul { grid-column: 8 / 13; list-style: none; margin: 0; padding: 0; columns: 1; }
@@ -191,6 +186,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .start header img { width: clamp(52px, 18vw, 72px); }
   nav { gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
   .buehne { height: 74svh; min-height: 440px; }
+  .zeichen { width: 62vw; top: 46%; }
   .als-naechstes { margin-top: 0; width: auto; max-width: none; min-height: 0; padding: 44px var(--rand) 0; }
   .sticker { width: min(190px, 48vw); bottom: auto; top: calc(max(74svh, 440px) - 82px); right: 10px; }
   .anhalten { right: auto; left: var(--rand); bottom: auto; top: calc(max(74svh, 440px) - 54px); }
@@ -229,7 +225,8 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <source media="(max-width: 760px)" srcset="img/start-hoch-720.webp" width="720" height="1280">
       <img src="img/start-breit-1440.webp" srcset="img/start-breit-960.webp 960w, img/start-breit-1440.webp 1440w" sizes="100vw" width="1440" height="810" alt="Das BassBuben-Banner hängt zwischen Weidenzweigen am See" fetchpriority="high">
     </picture>
-    <video class="film" data-film="start" muted loop playsinline preload="none" aria-label="Video: Nebel zieht über das BassBuben-Pult am Lutherstein"></video>
+    <video class="film" data-film="start" muted loop playsinline preload="none" aria-label="Video: schnelle Schnitte aus unseren Raves, tanzende Menge bei der Kulturkarawane, Lichtshow am Lutherstein und Katharsis bei Nacht"></video>
+    <img class="zeichen" src="img/logo-weiss.svg" width="1000" height="631" alt="">
   </div>
   <header>
     <a href="#termin" aria-label="BassBuben, Startseite"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""></a>
@@ -270,7 +267,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   <figure><img src="img/see-pult-960.webp" srcset="img/see-pult-480.webp 480w, img/see-pult-960.webp 960w, img/see-pult-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 48vw" width="1440" height="1919" alt="Zwei DJs am Pult unter einem Sonnenschirm" loading="lazy" decoding="async"></figure>
 </section>
 
-<!-- RÜCKBLICK: drei große Abende. Farben dazu oben bei „Farben der Abende“. -->
+<!-- RÜCKBLICK: drei große Abende. -->
 <section class="rueckblick" id="rueckblick">
   <h2>Rückblick</h2>
 
@@ -290,7 +287,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     </div>
   </article>
 
-  <article class="abend halb-halb" id="karawane">
+  <article class="abend halb-halb hell" id="karawane">
     <div class="links" data-reihe>
     <header>
       <h3>Freie Kulturkarawane (FKK)</h3>
@@ -547,9 +544,9 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   }), { rootMargin: '250px 0px' });
   filme.forEach(v => blick.observe(v.closest('.fenster, .buehne') || v));
   knopf.addEventListener('click', () => { an = !an; schild(); filme.forEach(spiel); });
-  // Das Banner steht erst 3,5 Sekunden, dann blendet das Startvideo ein
+  // Das Banner steht erst kurz, dann startet der Clip
   let banner = Infinity;
-  addEventListener('load', () => { fertig = true; banner = performance.now() + 3500; filme.forEach(spiel); setTimeout(() => filme.forEach(spiel), 3550); });
+  addEventListener('load', () => { fertig = true; banner = performance.now() + 1500; filme.forEach(spiel); setTimeout(() => filme.forEach(spiel), 1550); });
   schild();
 
   // Der Sticker lässt sich abziehen und woanders hinkleben (Maus, Finger oder Pfeiltasten)
