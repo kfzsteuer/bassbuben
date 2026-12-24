@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BassBuben, Techno-Kollektiv aus Erfurt</title>
+<meta name="description" content="BassBuben ist ein Non-Profit-Kollektiv aus Erfurt. Raves am See, in alten Hallen und in Clubs. Termine, Residents, Crew und Kontakt.">
+<!-- Testversion: Diese Zeile vor dem echten Livegang löschen, sonst findet Google die Seite nicht. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c2412">
+<meta property="og:title" content="BassBuben, Techno-Kollektiv aus Erfurt">
+<meta property="og:image" content="https://kfzsteuer.github.io/bassbuben/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Special Gothic Expanded"; src: url("fonts/special-gothic-expanded.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Special Gothic"; src: url("fonts/special-gothic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* Farben kommen aus dem Weiden-Foto und vom Sticker. Die Farben der einzelnen Abende stehen weiter unten bei „Farben der Abende“. */
+:root {
+  --schatten: #1c2412;
+  --weide: #4c581c;
+  --laub: #c3ca8c;
+  --sticker: #ff0;
+  --rand: clamp(16px, 4vw, 56px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--laub); color: var(--schatten); font: 400 1.125rem/1.5 "Special Gothic", sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--schatten); outline-offset: 3px; box-shadow: 0 0 0 3px var(--sticker); }
+h1, h2, h3 { font-family: "Special Gothic Expanded", sans-serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 4.2vw, 3.5rem); }
+h3 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); }
+p { margin: 0; }
+section { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: 8px; top: 8px; z-index: 9; background: var(--sticker); padding: 12px; }
+
+/* Hintergrundvideos: Das Video steht still, die Seite schiebt sich darüber */
+.film { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fenster { position: relative; height: 82svh; clip-path: inset(0); background: var(--schatten); }
+.fenster > .film, .buehne > .film, .buehne picture img { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; }
+.buehne > .film { opacity: 0; transition: opacity .8s; }
+.buehne > .film.laeuft { opacity: 1; }
+
+/* Start */
+.start { position: relative; overflow-x: clip; }
+.buehne { position: relative; height: 100svh; min-height: 560px; clip-path: inset(0); background: var(--schatten); }
+.buehne::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(16 21 9 / .72), rgb(16 21 9 / 0)); }
+.start header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--rand); color: #fff; }
+.start header img { width: 100px; }
+.start :focus-visible { outline-color: #fff; }
+nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px clamp(14px, 2.4vw, 32px); }
+nav a { padding: 10px 0; text-decoration: none; font-weight: 600; }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.als-naechstes { position: relative; z-index: 2; margin-top: -272px; background: var(--laub); padding: 24px 40px 0 var(--rand); width: fit-content; max-width: min(740px, 62vw); min-height: 272px; }
+.als-naechstes h2 { font-size: clamp(1.375rem, 2.7vw, 2.25rem); }
+.als-naechstes p { margin-top: 8px; }
+.anhalten { position: absolute; z-index: 2; right: var(--rand); bottom: 14px; padding: 8px 12px; border: 0; background: var(--schatten); color: #fff; font: inherit; font-size: .9375rem; cursor: pointer; }
+.anhalten:hover { text-decoration: underline; }
+.knopf { display: inline-block; margin-top: 16px; padding: 13px 22px; background: var(--schatten); color: #fff; border: 0; font: 600 1.0625rem/1.2 "Special Gothic", sans-serif; text-decoration: none; cursor: pointer; }
+.knopf:hover { background: var(--weide); }
+.sticker { position: absolute; z-index: 3; right: var(--rand); bottom: 78px; width: clamp(200px, 26vw, 380px); padding: 0; border: 0; background: none; border-radius: 50%; transform: rotate(-7deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .16s ease-out; }
+.sticker img { pointer-events: none; animation: kleben .32s ease-out .5s backwards; }
+@keyframes kleben { from { transform: scale(1.5); opacity: 0; } }
+.sticker.ab { cursor: grabbing; transition: none; filter: drop-shadow(0 14px 10px rgb(0 0 0 / .28)); }
+
+/* Wer wir sind */
+.wir { background: var(--laub); display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr; gap: 32px 24px; padding: clamp(72px, 9vw, 128px) var(--rand) clamp(72px, 10vw, 144px); }
+.wir h1 { grid-column: 1 / 8; font-size: clamp(1.75rem, 3.7vw, 3.25rem); }
+.wir .text { grid-column: 1 / 6; display: grid; gap: 1em; align-content: start; }
+.wir figure { margin: 0; }
+.wir figure, .crew figure { overflow: hidden; }
+.wir figure { grid-column: 8 / 13; grid-row: 1 / 3; }
+
+/* Rückblick: jeder Abend hat die Farbe aus seinen Fotos */
+.rueckblick > h2 { background: var(--laub); padding: clamp(56px, 8vw, 112px) var(--rand) 0; }
+.abend { background: var(--grund); color: var(--schrift, #fff); padding: clamp(48px, 6.5vw, 96px) var(--rand); }
+.abend :focus-visible { outline-color: var(--schrift, #fff); }
+.abend header { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px 24px; align-items: baseline; }
+.abend h3 { grid-column: 1 / 6; font-size: clamp(1.5rem, 2.9vw, 2.5rem); }
+.abend .wann { grid-column: 6 / 8; }
+.abend .was { grid-column: 8 / 13; max-width: 46ch; }
+.abend header + div { margin-top: 28px; }
+.klein { font-size: .9375rem; margin-top: 6px; }
+.reihe { display: flex; gap: 8px; margin-top: 8px; }
+.reihe > * { flex: var(--r) 1 0; min-width: 0; overflow: hidden; }
+.reihe img { width: 100%; }
+.reihe .film { aspect-ratio: 3 / 4; height: auto; }
+.reihe.halb { width: 66%; margin-left: auto; }
+.breit { margin: calc(-1 * clamp(48px, 6.5vw, 96px)) calc(-1 * var(--rand)) clamp(28px, 4vw, 56px); height: clamp(260px, 46vw, 84vh); }
+
+/* Farben der Abende */
+#see-rave { --grund: #c3ca8c; --schrift: #1c2412; }
+#factory { --grund: #2a1440; }
+#end-of-summer { --grund: #431026; }
+#heizhaus { --grund: #171a3d; }
+#pullup { --grund: #a5c8de; --schrift: #14222c; }
+#cave { --grund: #5c0a0a; }
+#karawane { --grund: #e2bd62; --schrift: #2a1f08; }
+#daydream { --grund: #4c581c; }
+#katharsis { --grund: #0a3a2a; }
+#monoton { --grund: #10123a; }
+#jade { --grund: #1d5a45; }
+#second-floor { --grund: #7a1410; }
+
+/* Residents */
+.residents { background: var(--schatten); color: #fff; padding: clamp(64px, 8vw, 112px) var(--rand); }
+.residents :focus-visible { outline-color: #fff; }
+.residents ul { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
+.residents li img { width: 100%; }
+.residents h3 { margin-top: 16px; }
+.residents .knopf { background: #fff; color: var(--schatten); }
+.residents .knopf:hover { background: var(--sticker); }
+.player { display: block; width: 100%; height: 300px; border: 0; margin-top: 16px; background: #fff; }
+.residents .hinweis { margin-top: 40px; max-width: 60ch; color: #d5dac8; }
+
+/* Crew */
+.crew { background: var(--weide); color: #fff; display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 24px; padding: clamp(72px, 9vw, 128px) var(--rand); align-items: start; }
+.crew :focus-visible { outline-color: #fff; }
+.crew h2 { grid-column: 1 / 13; }
+.crew figure { grid-column: 1 / 8; margin: 0; }
+.crew ul { grid-column: 8 / 13; list-style: none; margin: 0; padding: 0; columns: 1; }
+.crew li { padding: 0 0 14px; line-height: 1.3; }
+.crew li a, .crew li b { font-weight: 700; font-size: 1.25rem; }
+
+/* Kontakt */
+.kontakt { height: 100svh; min-height: 560px; color: #fff; }
+.kontakt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(8 12 16 / .78), rgb(8 12 16 / .15) 75%); }
+.kontakt .drauf { position: absolute; z-index: 1; inset: auto var(--rand) clamp(40px, 9vh, 110px); }
+.kontakt h2 { max-width: 12em; font-size: clamp(2rem, 6vw, 5rem); }
+.kontakt p { margin-top: 18px; max-width: 44ch; font-size: 1.25rem; }
+.kontakt ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.25rem; font-weight: 600; }
+.kontakt li a { display: inline-block; padding: 8px 0; }
+.kontakt :focus-visible, .kontakt + footer :focus-visible { outline-color: #fff; }
+footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: .9375rem; }
+
+/* Große Fotos ziehen beim Scrollen ganz leicht auf */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reihe img, .wir figure img, .crew figure img { animation: aufziehen linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    @keyframes aufziehen { from { transform: scale(1.14); } to { transform: none; } }
+  }
+}
+
+.gross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 56px 16px; border: 0; background: #000; color: #fff; overscroll-behavior: contain; }
+.gross[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
+.gross img { width: 100%; height: 100%; object-fit: contain; }
+.gross p { margin: 12px 0 0; text-align: center; max-width: 60ch; }
+.gross button { position: absolute; padding: 12px 16px; border: 0; background: #000; color: #fff; font: inherit; cursor: pointer; }
+.gross button:hover { text-decoration: underline; }
+.gross .zu { top: 4px; right: 4px; }
+.gross .vor { bottom: 4px; left: 4px; }
+.gross .nach { bottom: 4px; right: 4px; }
+.gross.einzeln .vor, .gross.einzeln .nach { display: none; }
+
+@media (max-width: 760px) {
+  .start header { padding-top: 12px; gap: 12px; }
+  .start header img { width: 72px; }
+  nav { gap: 0 clamp(9px, 3vw, 14px); font-size: .9375rem; flex-wrap: nowrap; }
+  .buehne { height: 74svh; min-height: 440px; }
+  .als-naechstes { margin-top: 0; width: auto; max-width: none; min-height: 0; padding: 44px var(--rand) 0; }
+  .sticker { width: 190px; bottom: auto; top: calc(max(74svh, 440px) - 82px); right: 10px; }
+  .anhalten { right: auto; left: var(--rand); bottom: auto; top: calc(max(74svh, 440px) - 54px); }
+  .fenster { height: 70svh; }
+  .wir { display: block; padding-top: 64px; }
+  .wir .text { margin: 24px 0; }
+  .abend header { display: block; }
+  .abend header > * + * { margin-top: 6px; }
+  .breit { height: 75vw; }
+  .reihe { flex-wrap: wrap; }
+  .reihe > * { flex: 1 1 calc(50% - 8px); }
+  .reihe > :nth-child(3):last-child, .reihe > :nth-child(5):last-child { flex-basis: 100%; }
+  .reihe.halb { width: 100%; }
+  .residents ul { grid-template-columns: 1fr 1fr; gap: 32px 12px; }
+  .residents h3 { font-size: 1.0625rem; }
+  .residents li:has(iframe) { grid-column: 1 / -1; }
+  .crew { display: block; }
+  .crew figure { margin: 24px 0; }
+  .kontakt { height: 92svh; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sticker { transition: none; } .sticker img { animation: none; } }
+</style>
+</head>
+<body>
+<a class="sprung" href="#termin">Zum Inhalt springen</a>
+
+<div class="start">
+  <div class="buehne">
+    <picture>
+      <source media="(max-width: 760px)" srcset="img/start-hoch-720.webp" width="720" height="1280">
+      <img src="img/start-breit-1440.webp" srcset="img/start-breit-960.webp 960w, img/start-breit-1440.webp 1440w" sizes="100vw" width="1440" height="810" alt="Das BassBuben-Banner hängt zwischen Weidenzweigen am See" fetchpriority="high">
+    </picture>
+    <video class="film" data-film="start" muted loop playsinline preload="none" aria-label="Video: Ausschnitte aus unseren Raves, vom Nachmittag bis in die Nacht"></video>
+  </div>
+  <header>
+    <a href="#termin" aria-label="BassBuben, Startseite"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""></a>
+    <nav aria-label="Hauptmenü">
+      <a href="#rueckblick">Rückblick</a>
+      <a href="#residents">Residents</a>
+      <a href="#crew">Crew</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+  <button class="anhalten" type="button">Videos anhalten</button>
+  <button class="sticker" type="button" aria-label="Sticker: Nett hier. Aber waren Sie schon mal bei einem BassBuben Rave? Mit den Pfeiltasten verschieben."><img src="img/sticker.svg" width="1000" height="600" alt="" draggable="false"></button>
+</div>
+
+<main>
+<div id="termin" style="background: var(--laub)">
+  <!-- NÄCHSTER TERMIN: Texte, Link und data-ende (Ende der Party) hier ändern -->
+  <section class="als-naechstes" data-ende="2026-12-26T08:00:00+01:00">
+    <h2>Freitag, 25.12.<br>Second Floor im Heizhaus</h2>
+    <p>KYSR, KRUQZ und GRÆY auf unserem Floor, als Headliner KRUELTY.<br>Ab 22&nbsp;Uhr, Flur&nbsp;1, Gebesee</p>
+    <a class="knopf" href="https://heizhaus.ticket.io/VeYgYXvr/">Tickets holen</a>
+  </section>
+  <!-- Erscheint von selbst, wenn der Termin oben vorbei ist -->
+  <section class="als-naechstes" data-danach hidden>
+    <h2>Der nächste Termin kommt</h2>
+    <p>Wer in der WhatsApp-Community ist, erfährt ihn zuerst.</p>
+    <a class="knopf" href="https://chat.whatsapp.com/E4nYDXH63IlDOKWmjKxVgO">Community beitreten</a>
+  </section>
+</div>
+
+<section class="wir">
+  <h1>BassBuben ist ein Techno-Kollektiv aus Erfurt. Wir machen Raves am See, in alten Hallen und in Clubs.</h1>
+  <div class="text">
+    <p>Angefangen haben wir im Juni 2025 mit einer Handvoll Leuten, einem Banner und einem Pult im Gras. Heute sind wir zu zwölft.</p>
+    <p>Verdienen will daran niemand. Was reinkommt, fließt in die nächsten Raves, in Kulturprojekte und an gemeinnützige Initiativen.</p>
+    <p>Diskriminierung hat bei uns keinen Platz. Unser Awareness-Team ist auf den Raves für dich da.</p>
+  </div>
+  <figure><img src="img/see-pult-960.webp" srcset="img/see-pult-480.webp 480w, img/see-pult-960.webp 960w, img/see-pult-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 48vw" width="1440" height="1919" alt="Zwei DJs am Pult unter einem Sonnenschirm" loading="lazy" decoding="async"></figure>
+</section>
+
+<div class="fenster"><video class="film" data-film="nebel" muted loop playsinline preload="none" aria-label="Video: Nebel zieht über das BassBuben-Pult am Lutherstein"></video></div>
+
+<!-- RÜCKBLICK: Ein Abend = ein <article>. Zum Ergänzen einen Block kopieren, neueste zuletzt. Farbe dazu oben bei „Farben der Abende“. -->
+<section class="rueckblick" id="rueckblick">
+  <h2>Vom ersten See-Rave bis heute</h2>
+
+  <article class="abend" id="see-rave">
+    <header>
+      <h3>See-Rave</h3>
+      <p class="wann"><time datetime="2025-06-14">14.06.25</time><br>Irgendwo in Thüringen</p>
+      <div class="was"><p>Der erste. Banner in die Weide, Pult ins Gras, Getränke in den See.</p><p class="klein">Fotos: onemoreshootmood</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe">
+        <a href="img/see-crew-1440.webp" data-bild style="--r:0.750"><img src="img/see-crew-960.webp" srcset="img/see-crew-480.webp 480w, img/see-crew-960.webp 960w, img/see-crew-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1920" alt="Die Crew lacht unter dem BassBuben-Banner in die Kamera" loading="lazy" decoding="async"></a>
+        <a href="img/see-tanzen-1440.webp" data-bild style="--r:0.750"><img src="img/see-tanzen-960.webp" srcset="img/see-tanzen-480.webp 480w, img/see-tanzen-960.webp 960w, img/see-tanzen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1920" alt="Zwei Leute tanzen in der Abendsonne" loading="lazy" decoding="async"></a>
+        <a href="img/see-kruqz-1440.webp" data-bild style="--r:0.750"><img src="img/see-kruqz-960.webp" srcset="img/see-kruqz-480.webp 480w, img/see-kruqz-960.webp 960w, img/see-kruqz-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1920" alt="KRUQZ am Pult reicht jemandem die Hand" loading="lazy" decoding="async"></a>
+      </div>
+      <div class="reihe">
+        <a href="img/see-wiese-1440.webp" data-bild style="--r:0.750"><img src="img/see-wiese-960.webp" srcset="img/see-wiese-480.webp 480w, img/see-wiese-960.webp 960w, img/see-wiese-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="Eine Gruppe sitzt auf einer Decke in der Wiese" loading="lazy" decoding="async"></a>
+        <a href="img/see-mixer-1440.webp" data-bild style="--r:0.750"><img src="img/see-mixer-960.webp" srcset="img/see-mixer-480.webp 480w, img/see-mixer-960.webp 960w, img/see-mixer-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="Hände an den Reglern eines Mischpults" loading="lazy" decoding="async"></a>
+        <a href="img/see-lachen-1440.webp" data-bild style="--r:0.750"><img src="img/see-lachen-960.webp" srcset="img/see-lachen-480.webp 480w, img/see-lachen-960.webp 960w, img/see-lachen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1919" alt="Zwei Leute lachen auf der Tanzfläche am See" loading="lazy" decoding="async"></a>
+        <a href="img/see-anstossen-1440.webp" data-bild style="--r:0.750"><img src="img/see-anstossen-960.webp" srcset="img/see-anstossen-480.webp 480w, img/see-anstossen-960.webp 960w, img/see-anstossen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="Mehrere Hände öffnen zusammen Flaschen" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="factory">
+    <header>
+      <h3>Underground Factory Rave</h3>
+      <p class="wann"><time datetime="2025-07-26">26.07.25</time><br>Geheimer Ort</p>
+      <div class="was"><p>Eine alte Fabrik, Schallplatten von der Decke und sehr viel Nebel.</p><p class="klein">Fotos: belaestigenderben</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe">
+        <a href="img/factory-hof-1440.webp" data-bild style="--r:0.752"><img src="img/factory-hof-960.webp" srcset="img/factory-hof-480.webp 480w, img/factory-hof-960.webp 960w, img/factory-hof-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1916" alt="Nebel und Leute vor einer alten Backsteinfabrik" loading="lazy" decoding="async"></a>
+        <div style="--r:.75"><video class="film" data-film="factory" muted loop playsinline preload="none" aria-label="Video: DJ am Pult in der Fabrikhalle"></video></div>
+        <a href="img/factory-lila-1440.webp" data-bild style="--r:0.754"><img src="img/factory-lila-960.webp" srcset="img/factory-lila-480.webp 480w, img/factory-lila-960.webp 960w, img/factory-lila-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1910" alt="DJ am Pult in lila Nebel" loading="lazy" decoding="async"></a>
+        <a href="img/factory-rot-1440.webp" data-bild style="--r:0.751"><img src="img/factory-rot-960.webp" srcset="img/factory-rot-480.webp 480w, img/factory-rot-960.webp 960w, img/factory-rot-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1918" alt="Silhouette einer Person in rotem Nebel und Laserlicht" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="end-of-summer">
+    <header>
+      <h3>End of Summer</h3>
+      <p class="wann"><time datetime="2025-09-27">27.09.25</time><br>Lutherstein, Erfurt</p>
+      <div class="was"><p>Noch einmal unter freiem Himmel tanzen, bevor es kalt wird.</p><p class="klein">Fotos: 1enny.968</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe">
+        <a href="img/eos-pult-1440.webp" data-bild style="--r:1.333"><img src="img/eos-pult-960.webp" srcset="img/eos-pult-480.webp 480w, img/eos-pult-960.webp 960w, img/eos-pult-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="1080" alt="Das mit Efeu bewachsene DJ-Pult am Lutherstein" loading="lazy" decoding="async"></a>
+        <a href="img/eos-laser-1440.webp" data-bild style="--r:1.333"><img src="img/eos-laser-960.webp" srcset="img/eos-laser-480.webp 480w, img/eos-laser-960.webp 960w, img/eos-laser-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="1080" alt="Tanzende im pinken Laserlicht unter freiem Himmel" loading="lazy" decoding="async"></a>
+      </div>
+      <div class="reihe">
+        <a href="img/eos-rot-1440.webp" data-bild style="--r:1.333"><img src="img/eos-rot-960.webp" srcset="img/eos-rot-480.webp 480w, img/eos-rot-960.webp 960w, img/eos-rot-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1080" alt="Publikum in rotem Nebel vor der Bühne" loading="lazy" decoding="async"></a>
+        <a href="img/eos-flasche-1440.webp" data-bild style="--r:1.333"><img src="img/eos-flasche-960.webp" srcset="img/eos-flasche-480.webp 480w, img/eos-flasche-960.webp 960w, img/eos-flasche-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1080" alt="Jemand hebt lachend eine Flasche in die Luft" loading="lazy" decoding="async"></a>
+        <a href="img/eos-dj-1440.webp" data-bild style="--r:1.333"><img src="img/eos-dj-960.webp" srcset="img/eos-dj-480.webp 480w, img/eos-dj-960.webp 960w, img/eos-dj-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1080" alt="DJ beugt sich über die Regler" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="heizhaus">
+    <header>
+      <h3>9th Underground Rave</h3>
+      <p class="wann"><time datetime="2026-01-17">17.01.26</time><br>Heizhaus Gebesee</p>
+      <div class="was"><p>Unser eigener Floor beim Rave von Heizhaus und Mutabor.</p><p class="klein">Fotos: klinim_</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe">
+        <a href="img/heizhaus-logo-1440.webp" data-bild style="--r:1.497"><img src="img/heizhaus-logo-960.webp" srcset="img/heizhaus-logo-480.webp 480w, img/heizhaus-logo-960.webp 960w, img/heizhaus-logo-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="962" alt="Leuchtendes BassBuben-Logo über dem DJ-Pult im Heizhaus" loading="lazy" decoding="async"></a>
+        <a href="img/heizhaus-jubel-1440.webp" data-bild style="--r:1.497"><img src="img/heizhaus-jubel-960.webp" srcset="img/heizhaus-jubel-480.webp 480w, img/heizhaus-jubel-960.webp 960w, img/heizhaus-jubel-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="962" alt="Zwei Leute jubeln hinter dem Pult" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="pullup">
+    <header>
+      <h3>Pull Up Rave vol. 1</h3>
+      <p class="wann"><time datetime="2026-05-01">01.05.26</time><br>Draußen</p>
+      <div class="was"><p>Auto auf, Paletten hin, Pult drauf.</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe">
+        <a href="img/pullup-paletten-1440.webp" data-bild style="--r:0.750"><img src="img/pullup-paletten-960.webp" srcset="img/pullup-paletten-480.webp 480w, img/pullup-paletten-960.webp 960w, img/pullup-paletten-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1920" alt="DJ-Pult aus Paletten auf einer Wiese" loading="lazy" decoding="async"></a>
+        <div style="--r:.75"><video class="film" data-film="pullup" muted loop playsinline preload="none" aria-label="Video: DJs am Pult mit BassBuben-Banner auf der Wiese"></video></div>
+        <a href="img/pullup-trikot-1440.webp" data-bild style="--r:0.754"><img src="img/pullup-trikot-960.webp" srcset="img/pullup-trikot-480.webp 480w, img/pullup-trikot-960.webp 960w, img/pullup-trikot-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1910" alt="DJ im roten Trikot, dahinter Leute im Gras" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="cave">
+    <header>
+      <h3>Cave of Chaos</h3>
+      <p class="wann"><time datetime="2026-05-08">08.05.26</time><br>Bandhaus, Erfurt</p>
+      <div class="was"><p>Diesmal härter: Groove, Schranz und Hardtechno.</p><p class="klein" translate="no">DØMORIL, EXPUGNATØR, Faera, VF, Sagezza</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe halb">
+        <a href="img/cave-1440.webp" data-bild style="--r:1.500"><img src="img/cave-960.webp" srcset="img/cave-480.webp 480w, img/cave-960.webp 960w, img/cave-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 66vw" width="1440" height="960" alt="Rot beleuchtete Bühne im Bandhaus mit BassBuben-Logo" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="karawane">
+    <div class="breit"><video class="film" data-film="karawane" muted loop playsinline preload="none" aria-label="Video: Blick vom Wagen über die tanzende Menge in der Erfurter Innenstadt"></video></div>
+    <header>
+      <h3>Freie Kulturkarawane</h3>
+      <p class="wann"><time datetime="2026-05-24">24.05.26</time><br>Erfurt</p>
+      <div class="was"><p>Wagen 3 auf der Tanzdemo, zusammen mit Hidden Flowers.</p><p class="klein" translate="no">EXPUGNATØR b2b Faera, DØMORIL b2b Meyhartt, Becke, KRUQZ b2b KYSR, Pikuro, Mineskova</p></div>
+    </header>
+  </article>
+
+  <article class="abend" id="daydream">
+    <div class="breit"><video class="film" data-film="daydream" muted loop playsinline preload="none" aria-label="Video: Blick über das Pult auf die Tanzfläche am Lutherstein"></video></div>
+    <header>
+      <h3>Daydream Open Air</h3>
+      <p class="wann"><time datetime="2026-06-27">27.06.26</time><br>Lutherstein, Erfurt</p>
+      <div class="was"><p>Acht Stunden Sommer am Lutherstein.</p><p class="klein" translate="no">Stay1alive, Earling, Sonitus, Vluna, KRUQZ, KYSR, Paul Neumann, Hardscope</p><p class="klein">Fotos: domoril.qck, cvsxmv</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe">
+        <a href="img/daydream-crowd-1440.webp" data-bild style="--r:0.754"><img src="img/daydream-crowd-960.webp" srcset="img/daydream-crowd-480.webp 480w, img/daydream-crowd-960.webp 960w, img/daydream-crowd-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1910" alt="Publikum vor der Bühne unter hohen Bäumen am Lutherstein" loading="lazy" decoding="async"></a>
+        <a href="img/daydream-efeu-1170.webp" data-bild style="--r:0.750"><img src="img/daydream-efeu-960.webp" srcset="img/daydream-efeu-480.webp 480w, img/daydream-efeu-960.webp 960w, img/daydream-efeu-1170.webp 1170w" sizes="(max-width: 760px) 50vw, 31vw" width="1170" height="1560" alt="DJ am Pult zwischen Efeuranken" loading="lazy" decoding="async"></a>
+        <a href="img/daydream-ventilator-1365.webp" data-bild style="--r:0.750"><img src="img/daydream-ventilator-960.webp" srcset="img/daydream-ventilator-480.webp 480w, img/daydream-ventilator-960.webp 960w, img/daydream-ventilator-1365.webp 1365w" sizes="(max-width: 760px) 50vw, 31vw" width="1365" height="1820" alt="DJ am Holzpult, neben ihm ein Ventilator" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="katharsis">
+    <div class="breit"><video class="film" data-film="katharsis" muted loop playsinline preload="none" aria-label="Video: Grünes Licht und Nebel beim Katharsis Festival"></video></div>
+    <header>
+      <h3>Katharsis Festival</h3>
+      <p class="wann"><time datetime="2026-07-11">11.07.26</time><br>Heizhaus Gebesee</p>
+      <div class="was"><p>Der Trance Garden war unser Floor, zusammen mit Heizhaus und Mutabor.</p></div>
+    </header>
+  </article>
+
+  <article class="abend" id="monoton">
+    <header>
+      <h3>BassBuben x Monoton</h3>
+      <p class="wann"><time datetime="2026-08-15">15.08.26</time><br>Am Steinbach, Jena</p>
+      <div class="was"><p>Open Air mit Monoton aus Jena, von zwei Uhr nachmittags bis Mitternacht.</p></div>
+    </header>
+    <div data-reihe>
+      <div class="reihe halb">
+        <a href="img/monoton-nacht-2000.webp" data-bild style="--r:1.335"><img src="img/monoton-nacht-960.webp" srcset="img/monoton-nacht-480.webp 480w, img/monoton-nacht-960.webp 960w, img/monoton-nacht-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 66vw" width="2000" height="1498" alt="Blaues Licht über dem Publikum beim Open Air in Jena, nachts" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </article>
+
+  <article class="abend" id="jade">
+    <header>
+      <h3>Eröffnung Jade Headshop</h3>
+      <p class="wann"><time datetime="2026-11-21">21.11.26</time><br>Magdeburger Allee, Erfurt</p>
+      <div class="was"><p>Ein Laden in der Magdeburger Allee, für sechs Stunden mit Tanzfläche.</p><p class="klein" translate="no">Dynasty, Krawallmaus, KRUQZ, EXPUGNATØR</p></div>
+    </header>
+  </article>
+
+  <article class="abend" id="second-floor" data-danach hidden>
+    <header>
+      <h3>Second Floor im Heizhaus</h3>
+      <p class="wann"><time datetime="2026-12-25">25.12.26</time><br>Heizhaus Gebesee</p>
+      <div class="was"><p>Unser Floor bei der Heizhaus Klubnacht mit KRUELTY.</p><p class="klein" translate="no">KYSR, KRUQZ, GRÆY</p></div>
+    </header>
+  </article>
+
+</section>
+
+<section class="residents" id="residents">
+  <h2>Residents</h2>
+  <ul>
+    <li data-artist>
+      <img src="img/p-robert.webp" width="640" height="800" alt="KRUQZ" loading="lazy" decoding="async">
+      <h3 translate="no">KRUQZ</h3>
+      <p>Hard Bounce und Hard Trance</p>
+      <button class="knopf" type="button" data-sc="kruqz" data-name="KRUQZ">Sets anhören</button>
+    </li>
+    <li data-artist>
+      <img src="img/p-kysr.webp" width="640" height="800" alt="KYSR" loading="lazy" decoding="async">
+      <h3 translate="no">KYSR</h3>
+      <p>Hard Trance und Hard Bounce</p>
+      <button class="knopf" type="button" data-sc="til-linus-kayser" data-name="KYSR">Sets anhören</button>
+    </li>
+    <li data-artist>
+      <img src="img/p-domoril.webp" width="640" height="800" alt="DØMORIL" loading="lazy" decoding="async">
+      <h3 translate="no">DØMORIL</h3>
+      <p>Emotional Schranz</p>
+      <button class="knopf" type="button" data-sc="domoril_qck" data-name="DØMORIL">Sets anhören</button>
+    </li>
+    <li data-artist>
+      <img src="img/p-expugnator.webp" width="640" height="800" alt="EXPUGNATØR" loading="lazy" decoding="async">
+      <h3 translate="no">EXPUGNATØR</h3>
+      <p>Hard Techno, Schranz und Industrial</p>
+      <button class="knopf" type="button" data-sc="expugnatorofc" data-name="EXPUGNATØR">Sets anhören</button>
+    </li>
+  </ul>
+  <p class="hinweis">Die Sets kommen von SoundCloud. Der Player lädt erst, wenn du draufklickst. Du legst selbst auf und suchst einen ersten Slot? <a href="mailto:bassbuben@gmail.com?subject=Mein%20Set">Schick uns dein Set</a>.</p>
+</section>
+
+<section class="crew" id="crew">
+  <h2>Die Crew</h2>
+  <figure><img src="img/crew-hof-960.webp" srcset="img/crew-hof-480.webp 480w, img/crew-hof-960.webp 960w, img/crew-hof-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 55vw" width="1440" height="1281" alt="Ein Teil der Crew nachts in einem Hof vor einer Backsteinfassade" loading="lazy" decoding="async"></figure>
+  <ul>
+    <li><a href="https://www.instagram.com/kruqz/">Robert</a><br>Gründung und Orga</li>
+    <li><a href="https://www.instagram.com/tilkayseru/">Til</a><br>Social Media und Orga</li>
+    <li><a href="https://www.instagram.com/tilly.ffs/">Tillmann</a><br>Technik und Equipment</li>
+    <li><a href="https://www.instagram.com/1enny.968/">Lenny</a><br>Foto, Video und alles andere</li>
+    <li><a href="https://www.instagram.com/theresa_lion/">Tessa</a><br>Awareness</li>
+    <li><a href="https://www.instagram.com/gretahrm/">Greta</a><br>Deko und Gestaltung</li>
+    <li><a href="https://www.instagram.com/waallllii/">Valentin</a><br>Technik, Deko und Bar</li>
+    <li><a href="https://www.instagram.com/expugnator.ofc/">Philipp</a><br>Orga und Technik</li>
+    <li><b>Lara</b><br>Awareness und Orga</li>
+    <li><b>Marius</b><br>Sound und Technik</li>
+    <li><b>Philipp „Krawallmaus“</b></li>
+    <li><b>Nils</b></li>
+  </ul>
+</section>
+</main>
+
+<section class="fenster kontakt" id="kontakt">
+  <video class="film" data-film="daemmerung" muted loop playsinline preload="none" aria-label="Video: Abenddämmerung über der Tanzfläche"></video>
+  <div class="drauf">
+    <h2>Nur mit Liebe und mit Bass</h2>
+    <p>Du willst mitmachen, auflegen oder uns eine Fläche zeigen? Schreib uns.</p>
+    <ul>
+      <li><a href="mailto:bassbuben@gmail.com">bassbuben@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/bassbuben/">Instagram</a></li>
+      <li><a href="https://chat.whatsapp.com/E4nYDXH63IlDOKWmjKxVgO">WhatsApp-Community</a></li>
+      <li><a href="https://www.youtube.com/channel/UCequbRf2dYltLw80rg6X_Bg">YouTube</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 BassBuben</span>
+  <a href="https://bassbuben.org/wp-content/uploads/2026/04/Impressum-bassbuben.org3_.pdf">Impressum</a>
+  <a href="https://bassbuben.org/wp-content/uploads/2026/04/Datenschutzerklaerung-bassbuben.org-1.pdf">Datenschutz</a>
+</footer>
+
+<dialog class="gross" aria-label="Foto">
+  <img src="data:," alt="">
+  <p></p>
+  <button class="zu" autofocus>Schließen</button>
+  <button class="vor" value="-1">Zurück</button>
+  <button class="nach" value="1">Weiter</button>
+</dialog>
+
+<script>
+  // Nächster Termin: schaltet nach dem Datum in data-ende von selbst um
+  const termin = document.querySelector('[data-ende]');
+  if (termin && Date.now() > Date.parse(termin.dataset.ende)) {
+    termin.hidden = true;
+    document.querySelectorAll('[data-danach]').forEach(el => { el.hidden = false; });
+    document.querySelectorAll('[data-davor]').forEach(el => { el.hidden = true; });
+  }
+
+  // Hintergrundvideos: laden erst kurz vor dem Bild, laufen nur solange man sie sieht
+  const filme = [...document.querySelectorAll('.film')], knopf = document.querySelector('.anhalten');
+  const klein = matchMedia('(max-width: 760px)').matches ? '-klein' : '';
+  let an = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData);
+  const nah = new Set();
+  let fertig = document.readyState === 'complete';
+  const spiel = v => {
+    if (an && fertig && nah.has(v)) {
+      if (!v.src) v.src = `video/${v.dataset.film}${klein}.mp4`;
+      v.play().then(() => v.classList.add('laeuft')).catch(() => {});
+    } else v.pause();
+  };
+  const schild = () => { knopf.textContent = an ? 'Videos anhalten' : 'Videos abspielen'; };
+  const blick = new IntersectionObserver(l => l.forEach(e => {
+    const v = e.target.matches('.film') ? e.target : e.target.querySelector('.film');
+    if (e.isIntersecting) {
+      nah.add(v);
+      if (!v.poster && !v.closest('.buehne')) v.poster = `video/${v.dataset.film}${klein}.webp`;
+    } else nah.delete(v);
+    spiel(v);
+  }), { rootMargin: '250px 0px' });
+  filme.forEach(v => blick.observe(v.closest('.fenster, .buehne') || v));
+  knopf.addEventListener('click', () => { an = !an; schild(); filme.forEach(spiel); });
+  addEventListener('load', () => { fertig = true; filme.forEach(spiel); });
+  schild();
+
+  // Der Sticker lässt sich abziehen und woanders hinkleben (Maus, Finger oder Pfeiltasten)
+  const st = document.querySelector('.sticker');
+  let x = 0, y = 0, sx, sy, dreh = -7;
+  const kleb = () => { st.style.transform = `translate(${x}px, ${y}px) rotate(${dreh}deg)`; };
+  st.addEventListener('pointerdown', e => {
+    st.setPointerCapture(e.pointerId);
+    sx = e.clientX - x; sy = e.clientY - y;
+    st.classList.add('ab');
+  });
+  st.addEventListener('pointermove', e => {
+    if (!st.classList.contains('ab')) return;
+    x = e.clientX - sx; y = e.clientY - sy; kleb();
+  });
+  const los = () => {
+    if (!st.classList.contains('ab')) return;
+    st.classList.remove('ab');
+    dreh = Math.round(Math.random() * 24 - 12); kleb();
+  };
+  st.addEventListener('pointerup', los);
+  st.addEventListener('pointercancel', los);
+  st.addEventListener('keydown', e => {
+    const w = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+    if (!w) return;
+    e.preventDefault(); x += w[0]; y += w[1]; kleb();
+  });
+
+  // SoundCloud lädt erst nach dem Klick (schneller und datensparsamer)
+  document.querySelectorAll('[data-sc]').forEach(btn => btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.title = 'SoundCloud-Player von ' + btn.dataset.name;
+    f.allow = 'autoplay';
+    f.className = 'player';
+    f.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com/' + btn.dataset.sc) + '&auto_play=true&show_teaser=false&visual=false&color=%23000000';
+    btn.closest('[data-artist]').append(f);
+    btn.remove();
+    f.focus();
+  }));
+
+  // Fotos groß ansehen: Klick, Pfeiltasten, Escape
+  const dlg = document.querySelector('.gross'), gimg = dlg.querySelector('img'), gtxt = dlg.querySelector('p');
+  let reihe = [], pos = 0;
+  const zeig = i => {
+    pos = (i + reihe.length) % reihe.length;
+    gimg.src = reihe[pos].href;
+    gimg.alt = reihe[pos].querySelector('img').alt;
+    gtxt.textContent = gimg.alt;
+  };
+  document.querySelectorAll('a[data-bild]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    reihe = [...a.closest('[data-reihe]').querySelectorAll('a[data-bild]')];
+    dlg.classList.toggle('einzeln', reihe.length < 2);
+    zeig(reihe.indexOf(a));
+    dlg.showModal();
+  }));
+  dlg.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && b.value) zeig(pos + Number(b.value));
+    else if (e.target !== gimg) dlg.close();
+  });
+  dlg.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') zeig(pos + 1);
+    if (e.key === 'ArrowLeft') zeig(pos - 1);
+  });
+</script>
+</body>
+</html>
