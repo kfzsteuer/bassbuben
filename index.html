@@ -54,8 +54,8 @@ section { scroll-margin-top: 16px; }
 .buehne { position: relative; height: 100svh; min-height: 560px; clip-path: inset(0); background: var(--schatten); }
 .zeichen { position: absolute; z-index: 1; left: 50%; top: calc(50% - 90px); width: min(35vw, 500px, 58svh); transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s; pointer-events: none; }
 .film.laeuft ~ .zeichen { opacity: 1; }
-.zeichen p { margin-top: 14px; color: #fff; font: 400 clamp(1.125rem, 2vw, 1.75rem)/1.1 "Special Gothic Expanded", sans-serif; white-space: nowrap; width: max-content; padding: .45em .7em .5em; background: var(--schatten); position: relative; left: 50%; transform: translateX(-50%); }
-.buehne::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(12 16 8 / .3); opacity: 0; transition: opacity .5s; }
+.zeichen p { margin-top: 14px; color: #fff; font: 400 clamp(1.25rem, 2.1vw, 1.875rem)/1.1 "Special Gothic Expanded", sans-serif; white-space: nowrap; width: max-content; position: relative; left: 50%; transform: translateX(-50%); text-shadow: 0 1px 10px rgb(12 16 8 / .55); }
+.buehne::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(12 16 8 / .42); opacity: 0; transition: opacity .5s; }
 .buehne:has(.laeuft)::before { opacity: 1; }
 .buehne::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(16 21 9 / .72), rgb(16 21 9 / 0)); }
 .start header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--rand); color: #fff; }
@@ -201,6 +201,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   nav { gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
   .buehne { height: 74svh; min-height: 440px; }
   .zeichen { width: 62vw; top: 46%; }
+  .zeichen p { font-size: clamp(1.0625rem, 5.6vw, 1.625rem); }
   .als-naechstes { margin-top: 0; width: auto; max-width: none; min-height: 0; padding: 44px var(--rand) 0; }
   .sticker { width: min(190px, 48vw); bottom: auto; top: calc(max(74svh, 440px) - 82px); right: 10px; }
   .anhalten { right: auto; left: var(--rand); bottom: auto; top: calc(max(74svh, 440px) - 54px); }
