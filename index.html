@@ -48,35 +48,38 @@ section { scroll-margin-top: 16px; }
 .buehne > .film { opacity: 0; transition: opacity .5s; }
 .buehne > .film.laeuft { opacity: 1; }
 
-/* Start: Name groß im Video, darunter der nächste Termin */
-.start { position: relative; overflow-x: clip; display: grid; grid-template-rows: auto 1fr; height: 100svh; min-height: 620px; scroll-margin-top: 0; }
+/* Start: ein Flyer mitten im Video, darauf Logo, Name und nächster Termin */
+.start { position: relative; overflow-x: clip; display: grid; grid-template-rows: auto 1fr; min-height: 100svh; scroll-margin-top: 0; }
 .buehne { position: absolute; inset: 0; clip-path: inset(0); background: var(--schatten); }
-.buehne::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 16 8 / .74), rgb(12 16 8 / .68) 110px, rgb(12 16 8 / .36) 44%, rgb(12 16 8 / .84)); }
-.start header, .unten { position: relative; z-index: 2; pointer-events: none; }
-.start header a, .unten a { pointer-events: auto; }
-.start header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--rand); }
+.buehne::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 16 8 / .74), rgb(12 16 8 / .66) 90px, rgb(12 16 8 / .14) 230px); }
+.start header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--rand); }
 .start header img { width: 92px; }
 nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px clamp(14px, 2.4vw, 32px); }
 nav a { padding: 10px 0; text-decoration: none; font-weight: 600; }
 nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.unten { align-self: end; padding: 0 var(--rand) 34px; }
-.name { margin-left: -.045em; font: 400 clamp(2.5rem, min(9.6vw, 17svh), 11rem)/.94 "Special Gothic Expanded", sans-serif; letter-spacing: -.015em; }
-.termin:not([hidden]) { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 56px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 2px solid #fff; }
-.termin h2 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); }
-.kauf { display: grid; gap: 7px; justify-items: end; text-align: right; }
-.verkauf { max-width: 30ch; font-size: .875rem; line-height: 1.35; text-wrap: balance; }
+.flyer { position: relative; z-index: 2; place-self: center; width: min(430px, calc(100% - 32px)); margin: 4px 0 40px; padding: 34px 36px 28px; background: var(--laub); text-align: center; }
+.flyer > img { width: min(74%, 32svh); margin-inline: auto; }
+.name { margin-top: 12px; font: 400 1.3125rem/1.1 "Special Gothic Expanded", sans-serif; white-space: nowrap; }
+.termin { margin-top: 20px; padding-top: 20px; border-top: 2px solid #fff; }
+.termin h2 { font-size: 1.3125rem; }
+.tag { display: block; margin-bottom: 8px; font-size: 2.3125rem; line-height: 1; }
+.wer { margin: 12px 0 18px; line-height: 1.4; }
+.verkauf { margin-top: 10px; font-size: .875rem; line-height: 1.35; text-wrap: balance; }
 .knopf { display: inline-block; padding: 13px 22px; background: #fff; color: var(--schatten); border: 0; font: 600 1.0625rem/1.2 "Special Gothic", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .knopf:hover { background: var(--sticker); color: #000; }
-.anhalten { position: absolute; z-index: 3; right: var(--rand); top: 76px; padding: 8px 0; border: 0; background: none; color: #fff; font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
-.anhalten:hover { text-decoration-thickness: 3px; }
-.sticker { position: absolute; z-index: 4; right: var(--rand); top: max(23svh, 142px); width: clamp(190px, 19vw, 290px); padding: 0; border: 0; background: none; border-radius: 50%; transform: rotate(-7deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .16s ease-out; }
+.flyer .knopf { display: block; }
+.anhalten { position: absolute; z-index: 3; left: var(--rand); bottom: 16px; padding: 8px 12px; border: 0; background: var(--schatten); color: #fff; font: inherit; font-size: .9375rem; cursor: pointer; }
+.anhalten:hover { text-decoration: underline; }
+.sticker { position: absolute; z-index: 4; right: -186px; top: 43%; width: 215px; padding: 0; border: 0; background: none; border-radius: 50%; transform: rotate(-7deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .16s ease-out; }
 .sticker img { pointer-events: none; animation: kleben .32s ease-out .5s backwards; }
 @keyframes kleben { from { transform: scale(1.5); opacity: 0; } }
 .sticker.ab { cursor: grabbing; transition: none; filter: drop-shadow(0 14px 10px rgb(0 0 0 / .28)); }
-@media (max-width: 1000px) {
-  .termin:not([hidden]) { grid-template-columns: 1fr auto; }
-  .wer { grid-row: 2; }
-  .kauf { grid-row: 1 / 3; grid-column: 2; }
+@media (max-width: 900px) { .sticker { top: 8px; } }
+@media (max-width: 820px) { .sticker { right: -150px; } }
+@media (min-width: 761px) and (max-height: 720px) {
+  .flyer { margin: 0 0 24px; padding: 22px 36px 20px; }
+  .flyer > img { width: min(48%, 24svh); }
+  .termin { margin-top: 14px; padding-top: 14px; }
 }
 
 /* Wer wir sind */
@@ -198,13 +201,12 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .start header { padding-block: 10px; }
   .start header > a { display: none; }
   nav { flex: 1; justify-content: space-between; gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
-  .anhalten { top: 52px; }
-  .sticker { top: 19svh; width: 176px; }
-  .unten { padding-bottom: 24px; }
-  .name { font-size: 10.1vw; }
-  .termin:not([hidden]) { display: block; margin-top: 18px; padding-top: 16px; }
-  .wer { margin: 8px 0 16px; }
-  .kauf { justify-items: start; text-align: left; }
+  .anhalten { font-size: .875rem; }
+  .flyer { margin: 62px 0 64px; padding: 26px 18px 24px; }
+  .name { font-size: min(5.2vw, 1.75rem); }
+  .tag { font-size: 1.9375rem; }
+  .termin h2 { font-size: 1.1875rem; }
+  .sticker { right: -4px; top: -66px; width: 136px; }
   .fenster { height: 70svh; }
   .awareness { display: block; }
   .awareness h2 { hyphens: manual; }
@@ -240,10 +242,10 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 <section class="start" id="start" aria-label="Start">
   <div class="buehne">
     <picture>
-      <source media="(max-width: 760px)" srcset="video/start-klein.webp" width="720" height="1280">
-      <img src="video/start.webp" width="1600" height="900" alt="" fetchpriority="high">
+      <source media="(max-width: 760px)" srcset="video/auftakt-klein.webp" width="720" height="1280">
+      <img src="video/auftakt.webp" width="1600" height="900" alt="" fetchpriority="high">
     </picture>
-    <video class="film" data-film="start" muted loop playsinline preload="none" aria-label="Video: schnelle Schnitte aus unseren Raves, tanzende Menge bei der Kulturkarawane, Lichtshow am Lutherstein und Katharsis bei Nacht"></video>
+    <video class="film" data-film="auftakt" muted loop playsinline preload="none" aria-label="Video: schnelle Schnitte aus unseren Raves, tanzende Menge bei der Kulturkarawane, Lichtshow am Lutherstein und Katharsis bei Nacht"></video>
   </div>
   <header>
     <a href="#start" aria-label="BassBuben &amp; BassBaddies, Startseite"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""></a>
@@ -256,24 +258,23 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     </nav>
   </header>
   <button class="anhalten" type="button">Videos anhalten</button>
-  <button class="sticker" type="button" aria-label="Sticker: Nett hier. Aber waren Sie schon mal bei einem BassBuben Rave? Mit den Pfeiltasten verschieben."><img src="img/sticker.svg" width="1000" height="600" alt="" draggable="false"></button>
-  <div class="unten">
-    <p class="name">BassBuben<br>&amp; BassBaddies</p>
+  <div class="flyer">
+    <img src="img/logo-weiss.svg" width="1000" height="631" alt="">
+    <p class="name">BassBuben &amp; BassBaddies</p>
     <!-- NÄCHSTER TERMIN: Texte, Link und data-ende (Ende der Party) hier ändern -->
     <div class="termin" id="termin" data-ende="2026-12-26T08:00:00+01:00">
-      <h2>Freitag, 25.12.<br>Second Floor im Heizhaus</h2>
+      <h2><span class="tag">Freitag, 25.12.</span> Second Floor im Heizhaus</h2>
       <p class="wer">KYSR, KRUQZ und GRÆY auf unserem Floor, als Headliner KRUELTY.<br>Ab 22&nbsp;Uhr, Flur&nbsp;1, Gebesee</p>
-      <div class="kauf">
-        <a class="knopf" href="https://heizhaus.ticket.io/VeYgYXvr/">Tickets holen</a>
-        <p class="verkauf">Verkauf über ticket.io, Veranstalter: Heizhaus (Hoffmann GbR)</p>
-      </div>
+      <a class="knopf" href="https://heizhaus.ticket.io/VeYgYXvr/">Tickets holen</a>
+      <p class="verkauf">Verkauf über ticket.io, Veranstalter: Heizhaus (Hoffmann GbR)</p>
     </div>
     <!-- Erscheint von selbst, wenn der Termin oben vorbei ist -->
     <div class="termin" data-danach hidden>
       <h2>Der nächste Termin kommt</h2>
       <p class="wer">Wer in der WhatsApp-Community ist, erfährt ihn zuerst.</p>
-      <div class="kauf"><a class="knopf" href="https://chat.whatsapp.com/E4nYDXH63IlDOKWmjKxVgO">Community beitreten</a></div>
+      <a class="knopf" href="https://chat.whatsapp.com/E4nYDXH63IlDOKWmjKxVgO">Community beitreten</a>
     </div>
+    <button class="sticker" type="button" aria-label="Sticker: Nett hier. Aber waren Sie schon mal bei einem BassBuben Rave? Mit den Pfeiltasten verschieben."><img src="img/sticker.svg" width="1000" height="600" alt="" draggable="false"></button>
   </div>
 </section>
 
