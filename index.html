@@ -161,11 +161,12 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 
 @media (max-width: 760px) {
   .start header { padding-top: 12px; gap: 12px; }
-  .start header img { width: 72px; }
-  nav { gap: 0 clamp(9px, 3vw, 14px); font-size: .9375rem; flex-wrap: nowrap; }
+  .start header > a { flex: none; }
+  .start header img { width: clamp(52px, 18vw, 72px); }
+  nav { gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
   .buehne { height: 74svh; min-height: 440px; }
   .als-naechstes { margin-top: 0; width: auto; max-width: none; min-height: 0; padding: 44px var(--rand) 0; }
-  .sticker { width: 190px; bottom: auto; top: calc(max(74svh, 440px) - 82px); right: 10px; }
+  .sticker { width: min(190px, 48vw); bottom: auto; top: calc(max(74svh, 440px) - 82px); right: 10px; }
   .anhalten { right: auto; left: var(--rand); bottom: auto; top: calc(max(74svh, 440px) - 54px); }
   .fenster { height: 70svh; }
   .wir { display: block; padding-top: 64px; }
