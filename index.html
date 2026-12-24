@@ -54,7 +54,7 @@ section { scroll-margin-top: 16px; }
 .buehne { position: relative; height: 100svh; min-height: 560px; clip-path: inset(0); background: var(--schatten); }
 .zeichen { position: absolute; z-index: 1; left: 50%; top: calc(50% - 90px); width: min(35vw, 500px, 58svh); transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s; pointer-events: none; }
 .film.laeuft ~ .zeichen { opacity: 1; }
-.zeichen p { margin-top: 14px; color: #fff; font: 400 clamp(1.125rem, 2vw, 1.75rem)/1.1 "Special Gothic Expanded", sans-serif; text-align: center; white-space: nowrap; display: flex; justify-content: center; }
+.zeichen p { margin-top: 14px; color: #fff; font: 400 clamp(1.125rem, 2vw, 1.75rem)/1.1 "Special Gothic Expanded", sans-serif; white-space: nowrap; width: max-content; padding: .45em .7em .5em; background: var(--schatten); position: relative; left: 50%; transform: translateX(-50%); }
 .buehne::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(12 16 8 / .3); opacity: 0; transition: opacity .5s; }
 .buehne:has(.laeuft)::before { opacity: 1; }
 .buehne::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(16 21 9 / .72), rgb(16 21 9 / 0)); }
@@ -171,6 +171,9 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 }
 
 
+.als-naechstes .verkauf { margin-top: 12px; font-size: .9375rem; }
+.residents .sc { margin-top: 14px; max-width: 62ch; color: #d5dac8; }
+
 /* Awareness und Inklusion */
 .awareness { background: var(--weide); color: #fff; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(32px, 4vw, 56px) 24px; padding: clamp(72px, 9vw, 128px) var(--rand); scroll-margin-top: 0; }
 .awareness h2 { grid-column: 1 / -1; font-size: clamp(1.75rem, 5.4vw, 5.25rem); line-height: 1.04; }
@@ -233,7 +236,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 <body>
 <a class="sprung" href="#termin">Zum Inhalt springen</a>
 
-<div class="start">
+<section class="start" aria-label="Videos aus unseren Raves">
   <div class="buehne">
     <picture>
       <source media="(max-width: 760px)" srcset="img/start-hoch-720.webp" width="720" height="1280">
@@ -254,7 +257,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   </header>
   <button class="anhalten" type="button">Videos anhalten</button>
   <button class="sticker" type="button" aria-label="Sticker: Nett hier. Aber waren Sie schon mal bei einem BassBuben Rave? Mit den Pfeiltasten verschieben."><img src="img/sticker.svg" width="1000" height="600" alt="" draggable="false"></button>
-</div>
+</section>
 
 <main>
 <div id="termin" style="background: var(--laub)">
@@ -263,6 +266,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     <h2>Freitag, 25.12.<br>Second Floor im Heizhaus</h2>
     <p>KYSR, KRUQZ und GRÆY auf unserem Floor, als Headliner KRUELTY.<br>Ab 22&nbsp;Uhr, Flur&nbsp;1, Gebesee</p>
     <a class="knopf" href="https://heizhaus.ticket.io/VeYgYXvr/">Tickets holen</a>
+    <p class="verkauf">Verkauf über ticket.io. Veranstalter ist das Heizhaus (Hoffmann GbR).</p>
   </section>
   <!-- Erscheint von selbst, wenn der Termin oben vorbei ist -->
   <section class="als-naechstes" data-danach hidden>
@@ -463,33 +467,34 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 
 <section class="residents" id="residents">
   <h2>Residents</h2>
+  <p class="sc" id="sc-hinweis">Der Player kommt von SoundCloud und lädt erst, wenn du auf „Sets anhören“ klickst. Dann bekommt SoundCloud Daten wie deine IP-Adresse und kann Cookies setzen. Mehr im <a href="datenschutz.html">Datenschutz</a>.</p>
   <ul>
     <li data-artist>
       <img src="img/p-robert.webp" width="640" height="800" alt="KRUQZ" loading="lazy" decoding="async">
       <h3 translate="no">KRUQZ</h3>
       <p>Hard Bounce und Hard Trance</p>
-      <button class="knopf" type="button" data-sc="kruqz" data-name="KRUQZ">Sets anhören</button>
+      <button class="knopf" type="button" aria-describedby="sc-hinweis" data-sc="kruqz" data-name="KRUQZ">Sets anhören</button>
     </li>
     <li data-artist>
       <img src="img/p-kysr.webp" width="640" height="800" alt="KYSR" loading="lazy" decoding="async">
       <h3 translate="no">KYSR</h3>
       <p>Hard Trance und Hard Bounce</p>
-      <button class="knopf" type="button" data-sc="til-linus-kayser" data-name="KYSR">Sets anhören</button>
+      <button class="knopf" type="button" aria-describedby="sc-hinweis" data-sc="til-linus-kayser" data-name="KYSR">Sets anhören</button>
     </li>
     <li data-artist>
       <img src="img/p-domoril.webp" width="640" height="800" alt="DØMORIL" loading="lazy" decoding="async">
       <h3 translate="no">DØMORIL</h3>
       <p>Emotional Schranz</p>
-      <button class="knopf" type="button" data-sc="domoril_qck" data-name="DØMORIL">Sets anhören</button>
+      <button class="knopf" type="button" aria-describedby="sc-hinweis" data-sc="domoril_qck" data-name="DØMORIL">Sets anhören</button>
     </li>
     <li data-artist>
       <img src="img/p-expugnator.webp" width="640" height="800" alt="EXPUGNATØR" loading="lazy" decoding="async">
       <h3 translate="no">EXPUGNATØR</h3>
       <p>Hard Techno, Schranz und Industrial</p>
-      <button class="knopf" type="button" data-sc="expugnatorofc" data-name="EXPUGNATØR">Sets anhören</button>
+      <button class="knopf" type="button" aria-describedby="sc-hinweis" data-sc="expugnatorofc" data-name="EXPUGNATØR">Sets anhören</button>
     </li>
   </ul>
-  <p class="hinweis">Die Sets kommen von SoundCloud. Der Player lädt erst, wenn du draufklickst. Du legst selbst auf und suchst einen ersten Slot? <a href="mailto:bassbuben@gmail.com?subject=Mein%20Set">Schick uns dein Set</a>.</p>
+  <p class="hinweis">Du legst selbst auf und suchst einen ersten Slot? <a href="mailto:bassbuben@gmail.com?subject=Mein%20Set">Schick uns dein Set</a>.</p>
 </section>
 
 <section class="crew" id="crew">
@@ -512,7 +517,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 </section>
 </main>
 
-<section class="fenster kontakt" id="kontakt">
+<section class="fenster kontakt" id="kontakt" aria-label="Kontakt">
   <video class="film" data-film="daemmerung" muted loop playsinline preload="none" aria-label="Video: Abenddämmerung über der Tanzfläche"></video>
   <div class="drauf">
     <h2>Nur mit Liebe und mit Bass</h2>
@@ -528,8 +533,8 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 
 <footer>
   <span>© 2026 BassBuben &amp; BassBaddies</span>
-  <a href="https://bassbuben.org/wp-content/uploads/2026/04/Impressum-bassbuben.org3_.pdf">Impressum</a>
-  <a href="https://bassbuben.org/wp-content/uploads/2026/04/Datenschutzerklaerung-bassbuben.org-1.pdf">Datenschutz</a>
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
 </footer>
 
 <dialog class="gross" aria-label="Foto">
