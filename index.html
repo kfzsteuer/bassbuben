@@ -80,12 +80,16 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 }
 
 /* Wer wir sind */
-.wir { background: var(--laub); display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr; gap: 32px 24px; padding: clamp(72px, 9vw, 128px) var(--rand) clamp(72px, 10vw, 144px); }
+.wir { background: var(--laub); display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto auto 1fr; gap: 32px 24px; padding: clamp(72px, 9vw, 128px) var(--rand) clamp(72px, 10vw, 144px); }
 .wir h1 { grid-column: 1 / 8; font-size: clamp(1.75rem, 3.7vw, 3.25rem); }
 .wir .text { grid-column: 1 / 6; display: grid; gap: 1em; align-content: start; }
 .wir figure { margin: 0; }
 .wir figure { overflow: hidden; }
-.wir figure { grid-column: 8 / 13; grid-row: 1 / 3; }
+.wir figure { grid-column: 8 / 13; grid-row: 1 / 4; }
+.wir figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1000px) { .wir figure img { object-position: 78% 50%; } }
+.wir .zeichen { grid-column: 1 / 6; display: grid; place-items: center; min-height: calc(clamp(200px, 21vw, 460px) * .631 + 88px); view-timeline: --zeichen; }
+.wir .zeichen img { width: clamp(200px, 21vw, 460px); }
 
 /* Rückblick: jeder Abend hat die Farbe aus seinen Fotos */
 .rueckblick > h2 { background: var(--laub); padding: clamp(56px, 7vw, 100px) var(--rand) clamp(28px, 3.4vw, 48px); }
@@ -184,6 +188,8 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reihe img, .wir figure img { animation: aufziehen linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+    .zeichen img { animation: wandern linear both; animation-timeline: --zeichen; animation-range: entry 30% exit 70%; }
+    @keyframes wandern { from { transform: translateY(-44px); } to { transform: translateY(44px); } }
     @keyframes aufziehen { from { transform: scale(1.14); } to { transform: none; } }
   }
 }
@@ -226,7 +232,9 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .awareness h2 { hyphens: manual; }
   .awareness .haltung { margin: 28px 0 44px; }
   .wir { display: block; padding-top: 64px; }
-  .wir .text { margin: 24px 0; }
+  .wir .text { margin: 24px 0 0; }
+  .wir .zeichen { min-height: 0; padding: 60px 0; }
+  .wir .zeichen img { width: 54vw; }
   .abend header { display: block; }
   .abend header > * + * { margin-top: 6px; }
   details.abend summary { grid-template-columns: 1fr auto auto; gap: 0 14px; }
@@ -306,6 +314,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     <p>Angefangen haben wir im Juni 2025 mit einer Handvoll Leuten, einem Banner und einem Pult im Gras. Heute sind wir zu zwölft.</p>
     <p>Verdienen will daran niemand. Was reinkommt, fließt in die nächsten Raves, in Kulturprojekte und an gemeinnützige Initiativen.</p>
   </div>
+  <div class="zeichen"><img src="img/logo-zeichen.svg" width="1000" height="631" alt="" loading="lazy"></div>
   <figure><img src="img/see-tanzen-960.webp" srcset="img/see-tanzen-480.webp 480w, img/see-tanzen-960.webp 960w, img/see-tanzen-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 48vw" width="1440" height="1920" alt="Zwei Leute tanzen in der Abendsonne" loading="lazy" decoding="async"></figure>
 </section>
 
