@@ -8,7 +8,7 @@ Die Startseite steckt in `index.html`, dazu kommen `impressum.html` und `datensc
 
 1. **Nächster Termin:** nach `NÄCHSTER TERMIN` suchen. Text, Ticketlink und `data-ende` ändern. Nach `data-ende` verschwindet der Termin von selbst.
 2. **Neuer Abend:** im Archiv einen `<details>`-Block kopieren und anpassen, neueste oben.
-3. **Farben:** Die Seite nutzt nur drei Grüntöne (`--schatten`, `--weide`, `--laub`) plus Stickergelb. Sie stehen ganz oben im CSS bei `:root`.
+3. **Farben:** Drei dunkle Grüntöne mit weißer Schrift (`--laub` Hauptfläche, `--weide` Awareness und Archiv, `--schatten` dunkelste Fläche) plus Stickergelb. Sie stehen ganz oben im CSS bei `:root`, in `index.html`, `impressum.html` und `datenschutz.html`.
 
 Jede Schleife gibt es doppelt: `name.mp4` für große Bildschirme und `name-klein.mp4` fürs Handy, dazu je ein Standbild als `.webp`.
 

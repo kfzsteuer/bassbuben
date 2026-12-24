@@ -7,7 +7,7 @@
 <meta name="description" content="BassBuben &amp; BassBaddies sind ein Non-Profit-Techno-Kollektiv aus Erfurt. Raves mit Awareness-Team und Platz für alle.">
 <!-- Testversion: Diese Zeile vor dem echten Livegang löschen, sonst findet Google die Seite nicht. -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1c2412">
+<meta name="theme-color" content="#0f170b">
 <meta property="og:title" content="BassBuben &amp; BassBaddies, Techno-Kollektiv aus Erfurt">
 <meta property="og:image" content="https://kfzsteuer.github.io/bassbuben/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,21 +17,21 @@
 @font-face { font-family: "Special Gothic Expanded"; src: url("fonts/special-gothic-expanded.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Special Gothic"; src: url("fonts/special-gothic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
-/* Farben kommen aus dem Weiden-Foto und vom Sticker. Es gibt bewusst nur diese drei Grüntöne plus Stickergelb. */
+/* Farben: drei dunkle Grüntöne mit weißer Schrift, dazu Stickergelb. Hier ändern gilt für die ganze Seite. */
 :root {
-  --schatten: #1c2412;
-  --weide: #4c581c;
-  --laub: #c3ca8c;
+  --laub: #213518;      /* Hauptfläche */
+  --weide: #41602a;     /* Awareness und Archiv */
+  --schatten: #0f170b;  /* dunkelste Fläche */
   --sticker: #ff0;
   --rand: clamp(16px, 4vw, 56px);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--laub); color: var(--schatten); font: 400 1.125rem/1.5 "Special Gothic", sans-serif; }
+body { margin: 0; background: var(--laub); color: #fff; font: 400 1.125rem/1.5 "Special Gothic", sans-serif; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 3px solid var(--schatten); outline-offset: 3px; box-shadow: 0 0 0 3px var(--sticker); }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 3px var(--sticker); }
 h1, h2, h3 { font-family: "Special Gothic Expanded", sans-serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(1.75rem, 4.2vw, 3.5rem); }
 h3 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); }
@@ -39,42 +39,45 @@ p { margin: 0; }
 section { scroll-margin-top: 16px; }
 [hidden] { display: none !important; }
 .sprung { position: absolute; left: -999px; }
-.sprung:focus { left: 8px; top: 8px; z-index: 9; background: var(--sticker); padding: 12px; }
+.sprung:focus { left: 8px; top: 8px; z-index: 9; background: var(--sticker); color: #000; padding: 12px; }
 
 /* Hintergrundvideos: Das Video steht still, die Seite schiebt sich darüber */
 .film { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fenster { position: relative; height: 82svh; clip-path: inset(0); background: var(--schatten); }
 .fenster > .film, .buehne > .film, .buehne picture img { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; object-fit: cover; }
 .buehne > .film { opacity: 0; transition: opacity .5s; }
-@media (prefers-reduced-motion: no-preference) { .buehne picture img { animation: heran 7s ease-out both; } @keyframes heran { to { transform: scale(1.05); } } }
 .buehne > .film.laeuft { opacity: 1; }
 
-/* Start */
-.start { position: relative; overflow-x: clip; }
-.buehne { position: relative; height: 100svh; min-height: 560px; clip-path: inset(0); background: var(--schatten); }
-.zeichen { position: absolute; z-index: 1; left: 50%; top: calc(50% - 90px); width: min(35vw, 500px, 58svh); transform: translate(-50%, -50%); opacity: 0; transition: opacity .5s; pointer-events: none; }
-.film.laeuft ~ .zeichen { opacity: 1; }
-.zeichen p { margin-top: 14px; color: #fff; font: 400 clamp(1.25rem, 2.1vw, 1.875rem)/1.1 "Special Gothic Expanded", sans-serif; white-space: nowrap; width: max-content; position: relative; left: 50%; transform: translateX(-50%); text-shadow: 0 1px 10px rgb(12 16 8 / .55); }
-.buehne::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(12 16 8 / .42); opacity: 0; transition: opacity .5s; }
-.buehne:has(.laeuft)::before { opacity: 1; }
-.buehne::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(16 21 9 / .72), rgb(16 21 9 / 0)); }
-.start header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--rand); color: #fff; }
-.start header img { width: 100px; }
-.start :focus-visible { outline-color: #fff; }
+/* Start: Name groß im Video, darunter der nächste Termin */
+.start { position: relative; overflow-x: clip; display: grid; grid-template-rows: auto 1fr; height: 100svh; min-height: 620px; scroll-margin-top: 0; }
+.buehne { position: absolute; inset: 0; clip-path: inset(0); background: var(--schatten); }
+.buehne::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 16 8 / .74), rgb(12 16 8 / .68) 110px, rgb(12 16 8 / .36) 44%, rgb(12 16 8 / .84)); }
+.start header, .unten { position: relative; z-index: 2; pointer-events: none; }
+.start header a, .unten a { pointer-events: auto; }
+.start header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--rand); }
+.start header img { width: 92px; }
 nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px clamp(14px, 2.4vw, 32px); }
 nav a { padding: 10px 0; text-decoration: none; font-weight: 600; }
 nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.als-naechstes { position: relative; z-index: 2; margin-top: -272px; background: var(--laub); padding: 24px 40px 0 var(--rand); width: fit-content; max-width: min(740px, 62vw); min-height: 272px; }
-.als-naechstes h2 { font-size: clamp(1.375rem, 2.7vw, 2.25rem); }
-.als-naechstes p { margin-top: 8px; }
-.anhalten { position: absolute; z-index: 2; right: var(--rand); bottom: 14px; padding: 8px 12px; border: 0; background: var(--schatten); color: #fff; font: inherit; font-size: .9375rem; cursor: pointer; }
-.anhalten:hover { text-decoration: underline; }
-.knopf { display: inline-block; margin-top: 16px; padding: 13px 22px; background: var(--schatten); color: #fff; border: 0; font: 600 1.0625rem/1.2 "Special Gothic", sans-serif; text-decoration: none; cursor: pointer; }
-.knopf:hover { background: var(--weide); }
-.sticker { position: absolute; z-index: 3; right: var(--rand); bottom: 78px; width: clamp(200px, 26vw, 380px); padding: 0; border: 0; background: none; border-radius: 50%; transform: rotate(-7deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .16s ease-out; }
+.unten { align-self: end; padding: 0 var(--rand) 34px; }
+.name { margin-left: -.045em; font: 400 clamp(2.5rem, min(9.6vw, 17svh), 11rem)/.94 "Special Gothic Expanded", sans-serif; letter-spacing: -.015em; }
+.termin:not([hidden]) { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 56px; align-items: center; margin-top: 30px; padding-top: 22px; border-top: 2px solid #fff; }
+.termin h2 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); }
+.kauf { display: grid; gap: 7px; justify-items: end; text-align: right; }
+.verkauf { max-width: 30ch; font-size: .875rem; line-height: 1.35; text-wrap: balance; }
+.knopf { display: inline-block; padding: 13px 22px; background: #fff; color: var(--schatten); border: 0; font: 600 1.0625rem/1.2 "Special Gothic", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.knopf:hover { background: var(--sticker); color: #000; }
+.anhalten { position: absolute; z-index: 3; right: var(--rand); top: 76px; padding: 8px 0; border: 0; background: none; color: #fff; font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.anhalten:hover { text-decoration-thickness: 3px; }
+.sticker { position: absolute; z-index: 4; right: var(--rand); top: max(23svh, 142px); width: clamp(190px, 19vw, 290px); padding: 0; border: 0; background: none; border-radius: 50%; transform: rotate(-7deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .16s ease-out; }
 .sticker img { pointer-events: none; animation: kleben .32s ease-out .5s backwards; }
 @keyframes kleben { from { transform: scale(1.5); opacity: 0; } }
 .sticker.ab { cursor: grabbing; transition: none; filter: drop-shadow(0 14px 10px rgb(0 0 0 / .28)); }
+@media (max-width: 1000px) {
+  .termin:not([hidden]) { grid-template-columns: 1fr auto; }
+  .wer { grid-row: 2; }
+  .kauf { grid-row: 1 / 3; grid-column: 2; }
+}
 
 /* Wer wir sind */
 .wir { background: var(--laub); display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr; gap: 32px 24px; padding: clamp(72px, 9vw, 128px) var(--rand) clamp(72px, 10vw, 144px); }
@@ -85,7 +88,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .wir figure { grid-column: 8 / 13; grid-row: 1 / 3; }
 
 /* Rückblick: jeder Abend hat die Farbe aus seinen Fotos */
-.rueckblick > h2 { background: var(--laub); padding: 0 var(--rand) clamp(28px, 3.4vw, 48px); }
+.rueckblick > h2 { background: var(--laub); padding: clamp(56px, 7vw, 100px) var(--rand) clamp(28px, 3.4vw, 48px); }
 .abend { background: var(--grund); color: var(--schrift, #fff); padding: clamp(36px, 4.4vw, 64px) var(--rand); }
 .abend :focus-visible { outline-color: var(--schrift, #fff); }
 .abend header { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px 24px; align-items: baseline; }
@@ -128,7 +131,7 @@ details.abend .innen .text { max-width: 60ch; margin-bottom: 24px; }
 
 /* Farben im Rückblick: abwechselnd dunkel und hell, das Archiv einheitlich */
 .abend { --grund: var(--schatten); --schrift: #fff; }
-.abend.hell { --grund: var(--laub); --schrift: var(--schatten); }
+.abend.hell { --grund: var(--laub); }
 details.abend { --grund: var(--weide); --schrift: #fff; border-top: 1px solid rgb(255 255 255 / .28); }
 details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 
@@ -138,9 +141,8 @@ details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 .residents ul { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
 .residents li img { width: 100%; }
 .residents h3 { margin-top: 16px; }
-.residents .knopf { background: #fff; color: var(--schatten); }
-.residents .knopf:hover { background: var(--sticker); }
 .player { display: block; width: 100%; height: 300px; border: 0; margin-top: 16px; background: #fff; }
+.residents .knopf { margin-top: 16px; }
 .residents .hinweis { margin-top: 40px; max-width: 60ch; color: #d5dac8; }
 
 /* Crew */
@@ -156,7 +158,7 @@ details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 .kontakt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(8 12 16 / .78), rgb(8 12 16 / .15) 75%); }
 .kontakt .drauf { position: absolute; z-index: 1; inset: auto var(--rand) clamp(40px, 9vh, 110px); }
 .kontakt h2 { max-width: 12em; font-size: clamp(2rem, 6vw, 5rem); }
-.kontakt p { margin-top: 18px; max-width: 44ch; font-size: 1.25rem; }
+.kontakt p { text-wrap: balance; margin-top: 18px; max-width: 44ch; font-size: 1.25rem; }
 .kontakt ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.25rem; font-weight: 600; }
 .kontakt li a { display: inline-block; padding: 8px 0; }
 .kontakt :focus-visible, .kontakt + footer :focus-visible { outline-color: #fff; }
@@ -171,7 +173,6 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 }
 
 
-.als-naechstes .verkauf { margin-top: 12px; font-size: .9375rem; }
 .residents .sc { margin-top: 14px; max-width: 62ch; color: #d5dac8; }
 
 /* Awareness und Inklusion */
@@ -180,8 +181,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 .awareness .haltung { grid-column: 1 / 7; display: grid; gap: 1em; align-content: start; font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.42; }
 .awareness .hilfe { grid-column: 8 / 13; }
 .awareness .hilfe p { margin-top: 14px; }
-.awareness .knopf { margin-top: 24px; background: #fff; color: var(--schatten); }
-.awareness .knopf:hover { background: var(--laub); }
+.awareness .knopf { margin-top: 24px; }
 .awareness :focus-visible { outline-color: #fff; }
 .gross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 56px 16px; border: 0; background: #000; color: #fff; overscroll-behavior: contain; }
 .gross[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
@@ -195,16 +195,16 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 .gross.einzeln .vor, .gross.einzeln .nach { display: none; }
 
 @media (max-width: 760px) {
-  .start header { padding-top: 12px; gap: 12px; }
+  .start header { padding-block: 10px; }
   .start header > a { display: none; }
-  nav { flex: 1; justify-content: space-between; }
-  nav { gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
-  .buehne { height: 74svh; min-height: 440px; }
-  .zeichen { width: 62vw; top: 46%; }
-  .zeichen p { font-size: clamp(1.0625rem, 5.6vw, 1.625rem); }
-  .als-naechstes { margin-top: 0; width: auto; max-width: none; min-height: 0; padding: 44px var(--rand) 0; }
-  .sticker { width: min(190px, 48vw); bottom: auto; top: calc(max(74svh, 440px) - 82px); right: 10px; }
-  .anhalten { right: auto; left: var(--rand); bottom: auto; top: calc(max(74svh, 440px) - 54px); }
+  nav { flex: 1; justify-content: space-between; gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
+  .anhalten { top: 52px; }
+  .sticker { top: 19svh; width: 176px; }
+  .unten { padding-bottom: 24px; }
+  .name { font-size: 10.1vw; }
+  .termin:not([hidden]) { display: block; margin-top: 18px; padding-top: 16px; }
+  .wer { margin: 8px 0 16px; }
+  .kauf { justify-items: start; text-align: left; }
   .fenster { height: 70svh; }
   .awareness { display: block; }
   .awareness h2 { hyphens: manual; }
@@ -235,19 +235,18 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 </style>
 </head>
 <body>
-<a class="sprung" href="#termin">Zum Inhalt springen</a>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-<section class="start" aria-label="Videos aus unseren Raves">
+<section class="start" id="start" aria-label="Start">
   <div class="buehne">
     <picture>
-      <source media="(max-width: 760px)" srcset="img/start-hoch-720.webp" width="720" height="1280">
-      <img src="img/start-breit-1440.webp" srcset="img/start-breit-960.webp 960w, img/start-breit-1440.webp 1440w" sizes="100vw" width="1440" height="810" alt="Das BassBuben-Banner hängt zwischen Weidenzweigen am See" fetchpriority="high">
+      <source media="(max-width: 760px)" srcset="video/start-klein.webp" width="720" height="1280">
+      <img src="video/start.webp" width="1600" height="900" alt="" fetchpriority="high">
     </picture>
     <video class="film" data-film="start" muted loop playsinline preload="none" aria-label="Video: schnelle Schnitte aus unseren Raves, tanzende Menge bei der Kulturkarawane, Lichtshow am Lutherstein und Katharsis bei Nacht"></video>
-    <div class="zeichen"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""><p>BassBuben &amp; BassBaddies</p></div>
   </div>
   <header>
-    <a href="#termin" aria-label="BassBuben &amp; BassBaddies, Startseite"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""></a>
+    <a href="#start" aria-label="BassBuben &amp; BassBaddies, Startseite"><img src="img/logo-weiss.svg" width="1000" height="631" alt=""></a>
     <nav aria-label="Hauptmenü">
       <a href="#awareness">Awareness</a>
       <a href="#rueckblick">Rückblick</a>
@@ -258,25 +257,27 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   </header>
   <button class="anhalten" type="button">Videos anhalten</button>
   <button class="sticker" type="button" aria-label="Sticker: Nett hier. Aber waren Sie schon mal bei einem BassBuben Rave? Mit den Pfeiltasten verschieben."><img src="img/sticker.svg" width="1000" height="600" alt="" draggable="false"></button>
+  <div class="unten">
+    <p class="name">BassBuben<br>&amp; BassBaddies</p>
+    <!-- NÄCHSTER TERMIN: Texte, Link und data-ende (Ende der Party) hier ändern -->
+    <div class="termin" id="termin" data-ende="2026-12-26T08:00:00+01:00">
+      <h2>Freitag, 25.12.<br>Second Floor im Heizhaus</h2>
+      <p class="wer">KYSR, KRUQZ und GRÆY auf unserem Floor, als Headliner KRUELTY.<br>Ab 22&nbsp;Uhr, Flur&nbsp;1, Gebesee</p>
+      <div class="kauf">
+        <a class="knopf" href="https://heizhaus.ticket.io/VeYgYXvr/">Tickets holen</a>
+        <p class="verkauf">Verkauf über ticket.io, Veranstalter: Heizhaus (Hoffmann GbR)</p>
+      </div>
+    </div>
+    <!-- Erscheint von selbst, wenn der Termin oben vorbei ist -->
+    <div class="termin" data-danach hidden>
+      <h2>Der nächste Termin kommt</h2>
+      <p class="wer">Wer in der WhatsApp-Community ist, erfährt ihn zuerst.</p>
+      <div class="kauf"><a class="knopf" href="https://chat.whatsapp.com/E4nYDXH63IlDOKWmjKxVgO">Community beitreten</a></div>
+    </div>
+  </div>
 </section>
 
-<main>
-<div id="termin" style="background: var(--laub)">
-  <!-- NÄCHSTER TERMIN: Texte, Link und data-ende (Ende der Party) hier ändern -->
-  <section class="als-naechstes" data-ende="2026-12-26T08:00:00+01:00">
-    <h2>Freitag, 25.12.<br>Second Floor im Heizhaus</h2>
-    <p>KYSR, KRUQZ und GRÆY auf unserem Floor, als Headliner KRUELTY.<br>Ab 22&nbsp;Uhr, Flur&nbsp;1, Gebesee</p>
-    <a class="knopf" href="https://heizhaus.ticket.io/VeYgYXvr/">Tickets holen</a>
-    <p class="verkauf">Verkauf über ticket.io. Veranstalter ist das Heizhaus (Hoffmann GbR).</p>
-  </section>
-  <!-- Erscheint von selbst, wenn der Termin oben vorbei ist -->
-  <section class="als-naechstes" data-danach hidden>
-    <h2>Der nächste Termin kommt</h2>
-    <p>Wer in der WhatsApp-Community ist, erfährt ihn zuerst.</p>
-    <a class="knopf" href="https://chat.whatsapp.com/E4nYDXH63IlDOKWmjKxVgO">Community beitreten</a>
-  </section>
-</div>
-
+<main id="inhalt">
 <section class="wir">
   <h1>BassBuben &amp;&nbsp;BassBaddies sind ein Techno-Kollektiv aus Erfurt.</h1>
   <div class="text">
@@ -563,7 +564,6 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   const spiel = v => {
     if (an && fertig && nah.has(v)) {
       if (!v.src) { v.src = `video/${v.dataset.film}${klein}.mp4`; if (v.closest('.buehne')) v.preload = 'auto'; }
-      if (v.closest('.buehne') && performance.now() < banner) return;
       v.play().then(() => v.classList.add('laeuft')).catch(() => {});
     } else v.pause();
   };
@@ -578,9 +578,8 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   }), { rootMargin: '250px 0px' });
   filme.forEach(v => blick.observe(v.closest('.fenster, .buehne') || v));
   knopf.addEventListener('click', () => { an = !an; schild(); filme.forEach(spiel); });
-  // Das Banner steht erst kurz, dann startet der Clip
-  let banner = Infinity;
-  addEventListener('load', () => { fertig = true; banner = performance.now() + 1500; filme.forEach(spiel); setTimeout(() => filme.forEach(spiel), 1550); });
+  // Erst wenn alles andere geladen ist, kommen die Videos dran
+  addEventListener('load', () => { fertig = true; filme.forEach(spiel); });
   schild();
 
   // Der Sticker lässt sich abziehen und woanders hinkleben (Maus, Finger oder Pfeiltasten)
