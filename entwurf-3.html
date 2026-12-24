@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-farbe="schwarz">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -245,6 +245,33 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .kontakt { height: 92svh; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sticker { transition: none; } .sticker img { animation: none; } }
+
+/* Farbwelten der Entwürfe */
+:root, [data-farbe="jetzt"] { --laub: #c3ca8c; --tinte: #1c2412; --schatten: #1c2412; --weide: #4c581c; --aufweide: #fff; --knopf: #1c2412; --aufknopf: #fff; --knopfv: #c3ca8c; --aufknopfv: #1c2412; --logo: none; }
+[data-farbe="schwarz"] { --laub: #0e0f0d; --tinte: #fff; --schatten: #1b1d19; --weide: #d2d5d3; --aufweide: #0e0f0d; --knopf: #fff; --aufknopf: #0e0f0d; --knopfv: #fff; --aufknopfv: #0e0f0d; --logo: invert(1); }
+[data-farbe="silber"] { --laub: #d2d5d3; --tinte: #0e0f0d; --schatten: #0e0f0d; --weide: #33383a; --aufweide: #fff; --knopf: #0e0f0d; --aufknopf: #fff; --knopfv: #d2d5d3; --aufknopfv: #0e0f0d; --logo: none; }
+[data-farbe="dunkelgruen"] { --laub: #213518; --tinte: #fff; --schatten: #0f170b; --weide: #41602a; --aufweide: #fff; --knopf: #fff; --aufknopf: #0f170b; --knopfv: #fff; --aufknopfv: #0f170b; --logo: invert(1); }
+[data-farbe="sonne"] { --laub: #f0ad35; --tinte: #15110a; --schatten: #15110a; --weide: #3b2a14; --aufweide: #fff; --knopf: #15110a; --aufknopf: #fff; --knopfv: #f0ad35; --aufknopfv: #15110a; --logo: none; }
+[data-farbe="gruen"] { --laub: #93b832; --tinte: #10160a; --schatten: #10160a; --weide: #2d4314; --aufweide: #fff; --knopf: #10160a; --aufknopf: #fff; --knopfv: #93b832; --aufknopfv: #10160a; --logo: none; }
+body { color: var(--tinte); }
+main :focus-visible { outline-color: currentColor; }
+.abend.hell { --schrift: var(--tinte); }
+.start:not(.e2) .leiste, .e3 .links, .e4, .e5 .flyer { color: var(--tinte) !important; }
+.knopf { background: var(--knopf); color: var(--aufknopf); } .knopf:hover { background: var(--sticker); color: #000; }
+.e2 .knopf { background: var(--knopfv); color: var(--aufknopfv); } .e2 .knopf:hover { background: var(--sticker); color: #000; }
+.start img[src*="schwarz"] { filter: var(--logo); }
+.e5 .termin:not([hidden]) { border-top-color: currentColor; }
+.awareness, .rueckblick > .archivkopf { color: var(--aufweide); }
+details.abend { --schrift: var(--aufweide); border-top-color: color-mix(in srgb, currentColor 30%, transparent); }
+details.abend:last-of-type { border-bottom-color: color-mix(in srgb, currentColor 30%, transparent); }
+.awareness .knopf { background: var(--aufweide); color: var(--weide); }
+.residents .knopf { background: #fff; color: #111; }
+.residents .hinweis, .residents .sc { color: rgb(255 255 255 / .84); }
+.wahl hr { width: 100%; height: 6px; margin: 0; border: 0; background: #fff; }
+.wahl button { padding: 11px 12px; border: 0; font: inherit; cursor: pointer; background: var(--f); color: var(--t); }
+.wahl button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #000; }
+.wahl :focus-visible { outline: 3px solid #000; outline-offset: -3px; }
+@media (max-width: 760px) { .wahl button { padding: 8px 9px; } }
 </style>
 </head>
 <body>
@@ -649,6 +676,21 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     if (e.key === 'ArrowLeft') zeig(pos - 1);
   });
 </script>
-<div class="wahl" role="navigation" aria-label="Entwürfe"><a href="entwurf-1.html">1</a><a href="entwurf-2.html">2</a><a href="entwurf-3.html" aria-current=page>3</a><a href="entwurf-4.html">4</a><a href="entwurf-5.html">5</a></div>
+<div class="wahl" role="navigation" aria-label="Entwürfe und Farben"><a href="entwurf-1.html" title="Aufbau 1: Mitte">1</a><a href="entwurf-2.html" title="Aufbau 2: Groß geschrieben">2</a><a href="entwurf-3.html" title="Aufbau 3: Halb und halb" aria-current=page>3</a><a href="entwurf-4.html" title="Aufbau 4: Titelseite">4</a><a href="entwurf-5.html" title="Aufbau 5: Flyer">5</a><hr><button type="button" data-f="schwarz" title="Farbe A: Schwarz und Silber" aria-label="Farbe A: Schwarz und Silber" style="--f:#0e0f0d;--t:#fff">A</button><button type="button" data-f="silber" title="Farbe B: Silber" aria-label="Farbe B: Silber" style="--f:#d2d5d3;--t:#0e0f0d">B</button><button type="button" data-f="dunkelgruen" title="Farbe C: Dunkelgrün" aria-label="Farbe C: Dunkelgrün" style="--f:#213518;--t:#fff">C</button><button type="button" data-f="sonne" title="Farbe D: Abendsonne" aria-label="Farbe D: Abendsonne" style="--f:#f0ad35;--t:#15110a">D</button><button type="button" data-f="gruen" title="Farbe E: Kräftiges Grün" aria-label="Farbe E: Kräftiges Grün" style="--f:#93b832;--t:#10160a">E</button><button type="button" data-f="jetzt" title="Farbe F: Wie jetzt" aria-label="Farbe F: Wie jetzt" style="--f:#c3ca8c;--t:#1c2412">F</button></div>
+<script>
+  // Umschalter nur für die Entwürfe
+  (() => {
+    const w = document.querySelector('.wahl'), b = [...w.querySelectorAll('button')];
+    const setze = f => {
+      document.documentElement.dataset.farbe = f;
+      b.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f));
+      w.querySelectorAll('a').forEach(a => { a.href = a.pathname.split('/').pop() + '?farbe=' + f; });
+      history.replaceState(null, '', '?farbe=' + f + location.hash);
+    };
+    b.forEach(x => x.addEventListener('click', () => setze(x.dataset.f)));
+    const f = new URLSearchParams(location.search).get('farbe');
+    setze(b.some(x => x.dataset.f === f) ? f : 'schwarz');
+  })();
+</script>
 </body>
 </html>
