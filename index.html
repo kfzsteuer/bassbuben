@@ -105,6 +105,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .reihe > * { flex: var(--r) 1 0; min-width: 0; overflow: hidden; }
 .reihe img { width: 100%; }
 .reihe .film { aspect-ratio: 3 / 4; height: auto; }
+.reihe .quer .film { aspect-ratio: 16 / 9; }
 .reihe.halb { width: 66%; margin-left: auto; }
 .abend.halb-halb { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
 .halb-halb .film { height: 100%; aspect-ratio: 1; max-height: 86vh; }
@@ -248,6 +249,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .reihe > * { flex: 1 1 calc(50% - 8px); }
   .reihe > :nth-child(3):last-child, .reihe > :nth-child(5):last-child { flex-basis: 100%; }
   .reihe.halb { width: 100%; }
+  details.abend .reihe > [style] { flex: var(--r) 1 var(--m); }
   .residents ul { grid-template-columns: 1fr 1fr; gap: 32px 12px; }
   .residents h3 { font-size: 1.0625rem; }
   .residents li:has(iframe) { grid-column: 1 / -1; }
@@ -346,7 +348,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     <div data-reihe>
       <div class="reihe">
         <a href="img/factory-hof-1440.webp" data-bild style="--r:0.752"><img src="img/factory-hof-960.webp" srcset="img/factory-hof-480.webp 480w, img/factory-hof-960.webp 960w, img/factory-hof-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1916" alt="Nebel und Leute vor einer alten Backsteinfabrik" loading="lazy" decoding="async"></a>
-        <div style="--r:.75"><video class="film" data-film="factory" muted loop playsinline preload="none" aria-label="Video: DJ am Pult in der Fabrikhalle"></video></div>
+        <div style="--r:0.750"><video class="film" data-film="factory" muted loop playsinline preload="none" aria-label="Video: DJ am Pult in der Fabrikhalle"></video></div>
         <a href="img/factory-lila-1440.webp" data-bild style="--r:0.754"><img src="img/factory-lila-960.webp" srcset="img/factory-lila-480.webp 480w, img/factory-lila-960.webp 960w, img/factory-lila-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1910" alt="DJ am Pult in lila Nebel" loading="lazy" decoding="async"></a>
         <a href="img/factory-rot-1440.webp" data-bild style="--r:0.751"><img src="img/factory-rot-960.webp" srcset="img/factory-rot-480.webp 480w, img/factory-rot-960.webp 960w, img/factory-rot-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1918" alt="Silhouette einer Person in rotem Nebel und Laserlicht" loading="lazy" decoding="async"></a>
       </div>
@@ -402,8 +404,16 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     <div class="innen">
       <div class="text"><p>Open Air mit Monoton aus Jena, von zwei Uhr nachmittags bis Mitternacht.</p></div>
       <div data-reihe>
-        <div class="reihe halb">
-          <a href="img/monoton-nacht-2000.webp" data-bild style="--r:1.335"><img src="img/monoton-nacht-960.webp" srcset="img/monoton-nacht-480.webp 480w, img/monoton-nacht-960.webp 960w, img/monoton-nacht-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 66vw" width="2000" height="1498" alt="Blaues Licht über dem Publikum beim Open Air in Jena, nachts" loading="lazy" decoding="async"></a>
+        <div class="reihe">
+          <a href="img/monoton-nacht-2000.webp" data-bild style="--r:1.335;--m:calc((100% - 0px) * 0.9980)"><img src="img/monoton-nacht-960.webp" srcset="img/monoton-nacht-480.webp 480w, img/monoton-nacht-960.webp 960w, img/monoton-nacht-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 47vw" width="2000" height="1498" alt="Blaues Licht über dem Publikum beim Open Air in Jena, nachts" loading="lazy" decoding="async"></a>
+          <a href="img/monoton-pult-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4990)"><img src="img/monoton-pult-960.webp" srcset="img/monoton-pult-480.webp 480w, img/monoton-pult-960.webp 960w, img/monoton-pult-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="2160" alt="Das DJ-Pult aus Paletten, mit Ranken bewachsen" loading="lazy" decoding="async"></a>
+          <a href="img/monoton-wiese-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4990)"><img src="img/monoton-wiese-960.webp" srcset="img/monoton-wiese-480.webp 480w, img/monoton-wiese-960.webp 960w, img/monoton-wiese-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="2160" alt="Zwei Leute stehen auf der Wiese vor den Zelten" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="reihe">
+          <a href="img/monoton-saege-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4990)"><img src="img/monoton-saege-960.webp" srcset="img/monoton-saege-480.webp 480w, img/monoton-saege-960.webp 960w, img/monoton-saege-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 24vw" width="1440" height="2160" alt="Aufbau: Jemand sägt einen Ast auf einer Palette" loading="lazy" decoding="async"></a>
+          <a href="img/monoton-ranken-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4990)"><img src="img/monoton-ranken-960.webp" srcset="img/monoton-ranken-480.webp 480w, img/monoton-ranken-960.webp 960w, img/monoton-ranken-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 24vw" width="1440" height="2160" alt="Aufbau: Zwei Leute wickeln Blätter um eine Traverse" loading="lazy" decoding="async"></a>
+          <a href="img/monoton-strohhut-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4990)"><img src="img/monoton-strohhut-960.webp" srcset="img/monoton-strohhut-480.webp 480w, img/monoton-strohhut-960.webp 960w, img/monoton-strohhut-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 24vw" width="1440" height="2160" alt="Jemand mit Strohhut hängt Lampen über dem Pult auf" loading="lazy" decoding="async"></a>
+          <a href="img/monoton-lachen-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4990)"><img src="img/monoton-lachen-960.webp" srcset="img/monoton-lachen-480.webp 480w, img/monoton-lachen-960.webp 960w, img/monoton-lachen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 24vw" width="1440" height="2160" alt="Jemand mit Sonnenbrille lacht unter dem Zeltdach" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </div>
@@ -415,8 +425,13 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <div class="text"><p>Der Trance Garden war unser Floor, zusammen mit Heizhaus und Mutabor.</p></div>
       <div data-reihe>
         <div class="reihe">
-          <a href="img/katharsis-gruen-1440.webp" data-bild style="--r:1.778"><img src="img/katharsis-gruen-960.webp" srcset="img/katharsis-gruen-480.webp 480w, img/katharsis-gruen-960.webp 960w, img/katharsis-gruen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="810" alt="DJ von hinten in grünem Nebel beim Katharsis Festival" loading="lazy" decoding="async"></a>
-          <a href="img/katharsis-hof-1440.webp" data-bild style="--r:1.778"><img src="img/katharsis-hof-960.webp" srcset="img/katharsis-hof-480.webp 480w, img/katharsis-hof-960.webp 960w, img/katharsis-hof-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="810" alt="Tanzfläche im Hof des Heizhauses in rotem und grünem Licht" loading="lazy" decoding="async"></a>
+          <a href="img/katharsis-gruen-1440.webp" data-bild style="--r:1.778;--m:calc((100% - 0px) * 0.9980)"><img src="img/katharsis-gruen-960.webp" srcset="img/katharsis-gruen-480.webp 480w, img/katharsis-gruen-960.webp 960w, img/katharsis-gruen-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 47vw" width="1440" height="810" alt="DJ von hinten in grünem Nebel beim Katharsis Festival" loading="lazy" decoding="async"></a>
+          <a href="img/katharsis-hof-1440.webp" data-bild style="--r:1.778;--m:calc((100% - 0px) * 0.9980)"><img src="img/katharsis-hof-960.webp" srcset="img/katharsis-hof-480.webp 480w, img/katharsis-hof-960.webp 960w, img/katharsis-hof-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 47vw" width="1440" height="810" alt="Tanzfläche im Hof des Heizhauses in rotem und grünem Licht" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="reihe">
+          <a href="img/katharsis-feuer-1440.webp" data-bild style="--r:1.778;--m:calc((100% - 0px) * 0.9980)"><img src="img/katharsis-feuer-960.webp" srcset="img/katharsis-feuer-480.webp 480w, img/katharsis-feuer-960.webp 960w, img/katharsis-feuer-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 39vw" width="1440" height="810" alt="Feuerschein im Hof des Heizhauses vor bemalten Holztafeln" loading="lazy" decoding="async"></a>
+          <div style="--r:0.750;--m:calc((100% - 8px) * 0.2961)"><video class="film" data-film="katharsis-nacht" muted loop playsinline preload="none" aria-label="Video: Blick vom Pult auf die Tanzfläche, nachts beim Katharsis Festival"></video></div>
+          <a href="img/katharsis-b2b-1440.webp" data-bild style="--r:1.778;--m:calc((100% - 8px) * 0.7019)"><img src="img/katharsis-b2b-960.webp" srcset="img/katharsis-b2b-480.webp 480w, img/katharsis-b2b-960.webp 960w, img/katharsis-b2b-1440.webp 1440w" sizes="(max-width: 760px) 70vw, 39vw" width="1440" height="810" alt="Zwei DJs von hinten in blauem und rotem Licht" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </div>
@@ -428,9 +443,19 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <div class="text"><p>Acht Stunden Sommer am Lutherstein.</p><p class="klein" translate="no">Stay1alive, Earling, Sonitus, Vluna, KRUQZ, KYSR, Paul Neumann, Hardscope</p><p class="klein">Fotos: domoril.qck, cvsxmv</p></div>
       <div data-reihe>
         <div class="reihe">
-          <a href="img/daydream-crowd-1440.webp" data-bild style="--r:0.754"><img src="img/daydream-crowd-960.webp" srcset="img/daydream-crowd-480.webp 480w, img/daydream-crowd-960.webp 960w, img/daydream-crowd-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1910" alt="Publikum vor der Bühne unter hohen Bäumen am Lutherstein" loading="lazy" decoding="async"></a>
-          <a href="img/daydream-efeu-1170.webp" data-bild style="--r:0.750"><img src="img/daydream-efeu-960.webp" srcset="img/daydream-efeu-480.webp 480w, img/daydream-efeu-960.webp 960w, img/daydream-efeu-1170.webp 1170w" sizes="(max-width: 760px) 50vw, 31vw" width="1170" height="1560" alt="DJ am Pult zwischen Efeuranken" loading="lazy" decoding="async"></a>
-          <a href="img/daydream-ventilator-1365.webp" data-bild style="--r:0.750"><img src="img/daydream-ventilator-960.webp" srcset="img/daydream-ventilator-480.webp 480w, img/daydream-ventilator-960.webp 960w, img/daydream-ventilator-1365.webp 1365w" sizes="(max-width: 760px) 50vw, 31vw" width="1365" height="1820" alt="DJ am Holzpult, neben ihm ein Ventilator" loading="lazy" decoding="async"></a>
+          <a href="img/daydream-crowd-1440.webp" data-bild style="--r:0.754;--m:calc((100% - 8px) * 0.5003)"><img src="img/daydream-crowd-960.webp" srcset="img/daydream-crowd-480.webp 480w, img/daydream-crowd-960.webp 960w, img/daydream-crowd-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 24vw" width="1440" height="1910" alt="Publikum vor der Bühne unter hohen Bäumen am Lutherstein" loading="lazy" decoding="async"></a>
+          <a href="img/daydream-efeu-1170.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.4977)"><img src="img/daydream-efeu-960.webp" srcset="img/daydream-efeu-480.webp 480w, img/daydream-efeu-960.webp 960w, img/daydream-efeu-1170.webp 1170w" sizes="(max-width: 760px) 50vw, 24vw" width="1170" height="1560" alt="DJ am Pult zwischen Efeuranken" loading="lazy" decoding="async"></a>
+          <a href="img/daydream-peace-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4696)"><img src="img/daydream-peace-960.webp" srcset="img/daydream-peace-480.webp 480w, img/daydream-peace-960.webp 960w, img/daydream-peace-1440.webp 1440w" sizes="(max-width: 760px) 47vw, 21vw" width="1440" height="2160" alt="Jemand mit Hut und Warnweste zeigt das Peace-Zeichen" loading="lazy" decoding="async"></a>
+          <a href="img/daydream-ventilator-1365.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.5284)"><img src="img/daydream-ventilator-960.webp" srcset="img/daydream-ventilator-480.webp 480w, img/daydream-ventilator-960.webp 960w, img/daydream-ventilator-1365.webp 1365w" sizes="(max-width: 760px) 53vw, 24vw" width="1365" height="1820" alt="DJ am Holzpult, neben ihm ein Ventilator" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="reihe">
+          <a href="img/daydream-abend-1440.webp" data-bild style="--r:1.500;--m:calc((100% - 0px) * 0.9980)"><img src="img/daydream-abend-960.webp" srcset="img/daydream-abend-480.webp 480w, img/daydream-abend-960.webp 960w, img/daydream-abend-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 48vw" width="1440" height="960" alt="Tanzende vor der Bühne unter Bäumen in der Abendsonne" loading="lazy" decoding="async"></a>
+          <div style="--r:0.750;--m:calc((100% - 8px) * 0.5284)"><video class="film" data-film="daydream-dunst" muted loop playsinline preload="none" aria-label="Video: Nebel zieht über das Pult mit dem BassBuben-Banner"></video></div>
+          <a href="img/daydream-faecher-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4696)"><img src="img/daydream-faecher-960.webp" srcset="img/daydream-faecher-480.webp 480w, img/daydream-faecher-960.webp 960w, img/daydream-faecher-1440.webp 1440w" sizes="(max-width: 760px) 47vw, 21vw" width="1440" height="2160" alt="Jemand mit Fächer und Sonnenbrille lacht auf der Wiese" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="reihe">
+          <a href="img/daydream-blick-1440.webp" data-bild style="--r:1.500;--m:calc((100% - 0px) * 0.9980)"><img src="img/daydream-blick-960.webp" srcset="img/daydream-blick-480.webp 480w, img/daydream-blick-960.webp 960w, img/daydream-blick-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 43vw" width="1440" height="960" alt="DJ von hinten, vor dem Pult das Publikum" loading="lazy" decoding="async"></a>
+          <div class="quer" style="--r:1.778;--m:calc((100% - 0px) * 0.9980)"><video class="film" data-film="daydream-nebel" muted loop playsinline preload="none" aria-label="Video: Blick über das Pult auf die Tanzfläche am Lutherstein"></video></div>
         </div>
       </div>
     </div>
@@ -441,8 +466,15 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     <div class="innen">
       <div class="text"><p>Diesmal härter: Groove, Schranz und Hardtechno.</p><p class="klein" translate="no">DØMORIL, EXPUGNATØR, Faera, VF, Sagezza</p></div>
       <div data-reihe>
-        <div class="reihe halb">
-          <a href="img/cave-1440.webp" data-bild style="--r:1.500"><img src="img/cave-960.webp" srcset="img/cave-480.webp 480w, img/cave-960.webp 960w, img/cave-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 66vw" width="1440" height="960" alt="Rot beleuchtete Bühne im Bandhaus mit BassBuben-Logo" loading="lazy" decoding="async"></a>
+        <div class="reihe">
+          <a href="img/cave-1440.webp" data-bild style="--r:1.500;--m:calc((100% - 8px) * 0.6909)"><img src="img/cave-960.webp" srcset="img/cave-480.webp 480w, img/cave-960.webp 960w, img/cave-1440.webp 1440w" sizes="(max-width: 760px) 69vw, 36vw" width="1440" height="960" alt="Rot beleuchtete Bühne im Bandhaus mit BassBuben-Logo" loading="lazy" decoding="async"></a>
+          <a href="img/cave-halle-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.3071)"><img src="img/cave-halle-960.webp" srcset="img/cave-halle-480.webp 480w, img/cave-halle-960.webp 960w, img/cave-halle-1440.webp 1440w" sizes="(max-width: 760px) 31vw, 16vw" width="1440" height="2160" alt="Die leere Halle im Bandhaus vor dem Einlass, rotes Licht auf dem Boden" loading="lazy" decoding="async"></a>
+          <div class="quer" style="--r:1.778;--m:calc((100% - 0px) * 0.9980)"><video class="film" data-film="cave-logo" muted loop playsinline preload="none" aria-label="Video: rotes Licht auf dem Gitter und dem BassBuben-Logo im Bandhaus"></video></div>
+        </div>
+        <div class="reihe">
+          <div style="--r:0.750;--m:calc((100% - 8px) * 0.3327)"><video class="film" data-film="cave-haende" muted loop playsinline preload="none" aria-label="Video: Hände am Mischpult in lila Nebel"></video></div>
+          <a href="img/cave-gitter-1440.webp" data-bild style="--r:1.500;--m:calc((100% - 8px) * 0.6653)"><img src="img/cave-gitter-960.webp" srcset="img/cave-gitter-480.webp 480w, img/cave-gitter-960.webp 960w, img/cave-gitter-1440.webp 1440w" sizes="(max-width: 760px) 67vw, 39vw" width="1440" height="960" alt="Bühne hinter einem Eisengitter, darüber das leuchtende BassBuben-Logo" loading="lazy" decoding="async"></a>
+          <a href="img/cave-blitz-1440.webp" data-bild style="--r:1.333;--m:calc((100% - 0px) * 0.9980)"><img src="img/cave-blitz-960.webp" srcset="img/cave-blitz-480.webp 480w, img/cave-blitz-960.webp 960w, img/cave-blitz-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 35vw" width="1440" height="1080" alt="Zwei Leute umarmen sich vor einer Wand mit Plakaten" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </div>
@@ -454,9 +486,15 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <div class="text"><p>Auto auf, Paletten hin, Pult drauf.</p></div>
       <div data-reihe>
         <div class="reihe">
-          <a href="img/pullup-paletten-1440.webp" data-bild style="--r:0.750"><img src="img/pullup-paletten-960.webp" srcset="img/pullup-paletten-480.webp 480w, img/pullup-paletten-960.webp 960w, img/pullup-paletten-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1920" alt="DJ-Pult aus Paletten auf einer Wiese" loading="lazy" decoding="async"></a>
-          <div style="--r:.75"><video class="film" data-film="pullup" muted loop playsinline preload="none" aria-label="Video: DJs am Pult mit BassBuben-Banner auf der Wiese"></video></div>
-          <a href="img/pullup-trikot-1440.webp" data-bild style="--r:0.754"><img src="img/pullup-trikot-960.webp" srcset="img/pullup-trikot-480.webp 480w, img/pullup-trikot-960.webp 960w, img/pullup-trikot-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1910" alt="DJ im roten Trikot, dahinter Leute im Gras" loading="lazy" decoding="async"></a>
+          <a href="img/pullup-paletten-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 16px) * 0.3321)"><img src="img/pullup-paletten-960.webp" srcset="img/pullup-paletten-480.webp 480w, img/pullup-paletten-960.webp 960w, img/pullup-paletten-1440.webp 1440w" sizes="(max-width: 760px) 33vw, 31vw" width="1440" height="1920" alt="DJ-Pult aus Paletten auf einer Wiese" loading="lazy" decoding="async"></a>
+          <div style="--r:0.750;--m:calc((100% - 16px) * 0.3321)"><video class="film" data-film="pullup" muted loop playsinline preload="none" aria-label="Video: DJs am Pult mit BassBuben-Banner auf der Wiese"></video></div>
+          <a href="img/pullup-trikot-1440.webp" data-bild style="--r:0.754;--m:calc((100% - 16px) * 0.3338)"><img src="img/pullup-trikot-960.webp" srcset="img/pullup-trikot-480.webp 480w, img/pullup-trikot-960.webp 960w, img/pullup-trikot-1440.webp 1440w" sizes="(max-width: 760px) 33vw, 31vw" width="1440" height="1910" alt="DJ im roten Trikot, dahinter Leute im Gras" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="reihe">
+          <a href="img/pullup-kran-1440.webp" data-bild style="--r:0.667;--m:calc((100% - 8px) * 0.4696)"><img src="img/pullup-kran-960.webp" srcset="img/pullup-kran-480.webp 480w, img/pullup-kran-960.webp 960w, img/pullup-kran-1440.webp 1440w" sizes="(max-width: 760px) 47vw, 21vw" width="1440" height="2160" alt="Das Pult mit Warndreieck neben einem alten Stahlgerüst" loading="lazy" decoding="async"></a>
+          <a href="img/pullup-gruppe-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.5284)"><img src="img/pullup-gruppe-960.webp" srcset="img/pullup-gruppe-480.webp 480w, img/pullup-gruppe-960.webp 960w, img/pullup-gruppe-1440.webp 1440w" sizes="(max-width: 760px) 53vw, 24vw" width="1440" height="1920" alt="Eine Gruppe steht am Rand der Wiese und schaut nach oben" loading="lazy" decoding="async"></a>
+          <a href="img/pullup-brille-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.4990)"><img src="img/pullup-brille-960.webp" srcset="img/pullup-brille-480.webp 480w, img/pullup-brille-960.webp 960w, img/pullup-brille-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 24vw" width="1440" height="1920" alt="Jemand mit Videobrille auf der Wiese" loading="lazy" decoding="async"></a>
+          <div style="--r:0.750;--m:calc((100% - 8px) * 0.4990)"><video class="film" data-film="pullup-nacht" muted loop playsinline preload="none" aria-label="Video: nachts am Pult, nur von kleinen Lampen beleuchtet"></video></div>
         </div>
       </div>
     </div>
@@ -468,8 +506,8 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <div class="text"><p>Unser eigener Floor beim Rave von Heizhaus und Mutabor.</p><p class="klein">Fotos: klinim_</p></div>
       <div data-reihe>
         <div class="reihe">
-          <a href="img/heizhaus-logo-1440.webp" data-bild style="--r:1.497"><img src="img/heizhaus-logo-960.webp" srcset="img/heizhaus-logo-480.webp 480w, img/heizhaus-logo-960.webp 960w, img/heizhaus-logo-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="962" alt="Leuchtendes BassBuben-Logo über dem DJ-Pult im Heizhaus" loading="lazy" decoding="async"></a>
-          <a href="img/heizhaus-jubel-1440.webp" data-bild style="--r:1.497"><img src="img/heizhaus-jubel-960.webp" srcset="img/heizhaus-jubel-480.webp 480w, img/heizhaus-jubel-960.webp 960w, img/heizhaus-jubel-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 46vw" width="1440" height="962" alt="Zwei Leute jubeln hinter dem Pult" loading="lazy" decoding="async"></a>
+          <a href="img/heizhaus-logo-1440.webp" data-bild style="--r:1.497;--m:calc((100% - 0px) * 0.9980)"><img src="img/heizhaus-logo-960.webp" srcset="img/heizhaus-logo-480.webp 480w, img/heizhaus-logo-960.webp 960w, img/heizhaus-logo-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 47vw" width="1440" height="962" alt="Leuchtendes BassBuben-Logo über dem DJ-Pult im Heizhaus" loading="lazy" decoding="async"></a>
+          <a href="img/heizhaus-jubel-1440.webp" data-bild style="--r:1.497;--m:calc((100% - 0px) * 0.9980)"><img src="img/heizhaus-jubel-960.webp" srcset="img/heizhaus-jubel-480.webp 480w, img/heizhaus-jubel-960.webp 960w, img/heizhaus-jubel-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 47vw" width="1440" height="962" alt="Zwei Leute jubeln hinter dem Pult" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </div>
@@ -481,15 +519,15 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <div class="text"><p>Der erste. Banner in die Weide, Pult ins Gras, Getränke in den See.</p><p class="klein">Fotos: onemoreshootmood</p></div>
       <div data-reihe>
         <div class="reihe">
-          <a href="img/see-crew-1440.webp" data-bild style="--r:0.750"><img src="img/see-crew-960.webp" srcset="img/see-crew-480.webp 480w, img/see-crew-960.webp 960w, img/see-crew-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="Die Crew lacht unter dem BassBuben-Banner in die Kamera" loading="lazy" decoding="async"></a>
-          <a href="img/see-kruqz-1440.webp" data-bild style="--r:0.750"><img src="img/see-kruqz-960.webp" srcset="img/see-kruqz-480.webp 480w, img/see-kruqz-960.webp 960w, img/see-kruqz-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="KRUQZ am Pult reicht jemandem die Hand" loading="lazy" decoding="async"></a>
-          <a href="img/see-wiese-1440.webp" data-bild style="--r:0.750"><img src="img/see-wiese-960.webp" srcset="img/see-wiese-480.webp 480w, img/see-wiese-960.webp 960w, img/see-wiese-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="Eine Gruppe sitzt auf einer Decke in der Wiese" loading="lazy" decoding="async"></a>
-          <a href="img/see-lachen-1440.webp" data-bild style="--r:0.750"><img src="img/see-lachen-960.webp" srcset="img/see-lachen-480.webp 480w, img/see-lachen-960.webp 960w, img/see-lachen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1919" alt="Zwei Leute lachen auf der Tanzfläche am See" loading="lazy" decoding="async"></a>
+          <a href="img/see-crew-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.4990)"><img src="img/see-crew-960.webp" srcset="img/see-crew-480.webp 480w, img/see-crew-960.webp 960w, img/see-crew-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="Die Crew lacht unter dem BassBuben-Banner in die Kamera" loading="lazy" decoding="async"></a>
+          <a href="img/see-kruqz-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.4990)"><img src="img/see-kruqz-960.webp" srcset="img/see-kruqz-480.webp 480w, img/see-kruqz-960.webp 960w, img/see-kruqz-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="KRUQZ am Pult reicht jemandem die Hand" loading="lazy" decoding="async"></a>
+          <a href="img/see-wiese-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.4989)"><img src="img/see-wiese-960.webp" srcset="img/see-wiese-480.webp 480w, img/see-wiese-960.webp 960w, img/see-wiese-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 23vw" width="1440" height="1920" alt="Eine Gruppe sitzt auf einer Decke in der Wiese" loading="lazy" decoding="async"></a>
+          <a href="img/see-lachen-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 8px) * 0.4991)"><img src="img/see-lachen-960.webp" srcset="img/see-lachen-480.webp 480w, img/see-lachen-960.webp 960w, img/see-lachen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 24vw" width="1440" height="1919" alt="Zwei Leute lachen auf der Tanzfläche am See" loading="lazy" decoding="async"></a>
         </div>
         <div class="reihe">
-          <a href="img/see-mixer-1440.webp" data-bild style="--r:0.750"><img src="img/see-mixer-960.webp" srcset="img/see-mixer-480.webp 480w, img/see-mixer-960.webp 960w, img/see-mixer-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1920" alt="Hände an den Reglern eines Mischpults" loading="lazy" decoding="async"></a>
-          <a href="img/see-anstossen-1440.webp" data-bild style="--r:0.750"><img src="img/see-anstossen-960.webp" srcset="img/see-anstossen-480.webp 480w, img/see-anstossen-960.webp 960w, img/see-anstossen-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1920" alt="Mehrere Hände öffnen zusammen Flaschen" loading="lazy" decoding="async"></a>
-          <a href="img/see-sonne-1440.webp" data-bild style="--r:0.750"><img src="img/see-sonne-960.webp" srcset="img/see-sonne-480.webp 480w, img/see-sonne-960.webp 960w, img/see-sonne-1440.webp 1440w" sizes="(max-width: 760px) 50vw, 31vw" width="1440" height="1919" alt="Jemand zeigt lachend mit Sonnenbrille in den Himmel" loading="lazy" decoding="async"></a>
+          <a href="img/see-mixer-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 16px) * 0.3326)"><img src="img/see-mixer-960.webp" srcset="img/see-mixer-480.webp 480w, img/see-mixer-960.webp 960w, img/see-mixer-1440.webp 1440w" sizes="(max-width: 760px) 33vw, 31vw" width="1440" height="1920" alt="Hände an den Reglern eines Mischpults" loading="lazy" decoding="async"></a>
+          <a href="img/see-anstossen-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 16px) * 0.3326)"><img src="img/see-anstossen-960.webp" srcset="img/see-anstossen-480.webp 480w, img/see-anstossen-960.webp 960w, img/see-anstossen-1440.webp 1440w" sizes="(max-width: 760px) 33vw, 31vw" width="1440" height="1920" alt="Mehrere Hände öffnen zusammen Flaschen" loading="lazy" decoding="async"></a>
+          <a href="img/see-sonne-1440.webp" data-bild style="--r:0.750;--m:calc((100% - 16px) * 0.3328)"><img src="img/see-sonne-960.webp" srcset="img/see-sonne-480.webp 480w, img/see-sonne-960.webp 960w, img/see-sonne-1440.webp 1440w" sizes="(max-width: 760px) 33vw, 31vw" width="1440" height="1919" alt="Jemand zeigt lachend mit Sonnenbrille in den Himmel" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </div>
