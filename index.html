@@ -24,10 +24,14 @@
   --schatten: #0f170b;  /* dunkelste Fläche */
   --sticker: #ff0;
   --rand: clamp(16px, 4vw, 56px);
+  --raus: cubic-bezier(.23, 1, .32, 1);  /* Bewegungskurve für Knöpfe, Fotos und Archiv */
+  color-scheme: dark;
+  scrollbar-color: var(--weide) var(--schatten);
 }
+::selection { background: var(--sticker); color: #000; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--laub); color: #fff; font: 400 1.125rem/1.5 "Special Gothic", sans-serif; }
+body { margin: 0; background: var(--laub); color: #fff; font: 400 1.125rem/1.5 "Special Gothic", sans-serif; overflow-wrap: break-word; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 3px; }
@@ -35,7 +39,8 @@ a:hover { text-decoration-thickness: 3px; }
 h1, h2, h3 { font-family: "Special Gothic Expanded", sans-serif; font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(1.75rem, 4.2vw, 3.5rem); }
 h3 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); }
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+.zeile { display: block; }
 section { scroll-margin-top: 16px; }
 [hidden] { display: none !important; }
 .sprung { position: absolute; left: -999px; }
@@ -49,7 +54,7 @@ section { scroll-margin-top: 16px; }
 .buehne > .film.laeuft { opacity: 1; }
 
 /* Start: Name groß im Video, darunter der nächste Termin */
-.start { position: relative; overflow-x: clip; display: grid; grid-template-rows: auto 1fr; height: 100svh; min-height: 620px; scroll-margin-top: 0; }
+.start { position: relative; overflow-x: clip; display: grid; grid-template: auto 1fr / minmax(0, 1fr); height: 100svh; min-height: 620px; scroll-margin-top: 0; }
 .buehne { position: absolute; inset: 0; clip-path: inset(0); background: var(--schatten); }
 .buehne::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 16 8 / .74), rgb(12 16 8 / .68) 110px, rgb(12 16 8 / .36) 44%, rgb(12 16 8 / .84)); }
 .start header, .unten { position: relative; z-index: 2; pointer-events: none; }
@@ -65,9 +70,10 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .termin h2 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); }
 .kauf { display: grid; gap: 7px; justify-items: end; text-align: right; }
 .verkauf { max-width: 30ch; font-size: .875rem; line-height: 1.35; text-wrap: balance; }
-.knopf { display: inline-block; padding: 13px 22px; background: #fff; color: var(--schatten); border: 0; font: 600 1.0625rem/1.2 "Special Gothic", sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.knopf:hover { background: var(--sticker); color: #000; }
-.anhalten { position: absolute; z-index: 3; right: var(--rand); top: 76px; padding: 8px 0; border: 0; background: none; color: #fff; font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.knopf { display: inline-block; padding: 13px 22px; background: #fff; color: var(--schatten); border: 0; font: 600 1.0625rem/1.2 "Special Gothic", sans-serif; text-decoration: none; text-align: center; max-width: 100%; cursor: pointer; transition: scale .16s var(--raus), background-color .15s ease; }
+.knopf:active { scale: .97; }
+@media (hover: hover) { .knopf:hover { background: var(--sticker); color: #000; } }
+.anhalten { position: absolute; z-index: 3; right: var(--rand); top: 72px; padding: 12px 0; border: 0; background: none; color: #fff; font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 .anhalten:hover { text-decoration-thickness: 3px; }
 .sticker { position: absolute; z-index: 4; right: var(--rand); top: max(23svh, 142px); width: clamp(190px, 19vw, 290px); padding: 0; border: 0; background: none; border-radius: 50%; transform: rotate(-7deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .16s ease-out; }
 .sticker img { pointer-events: none; animation: kleben .32s ease-out .5s backwards; }
@@ -97,6 +103,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .abend :focus-visible { outline-color: var(--schrift, #fff); }
 .abend header { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px 24px; align-items: baseline; }
 .abend h3 { grid-column: 1 / 6; font-size: clamp(1.5rem, 2.9vw, 2.5rem); }
+.abend .wann, .termin h2 { font-variant-numeric: tabular-nums; }
 .abend .wann { grid-column: 6 / 8; }
 .abend .was { grid-column: 8 / 13; max-width: 46ch; }
 .abend header + div { margin-top: 28px; }
@@ -124,14 +131,14 @@ details.abend summary h3 { font-size: clamp(1.125rem, 1.9vw, 1.625rem); }
 details.abend summary .ort { grid-column: 8 / 12; }
 details.abend summary::after { content: "+"; grid-column: 12; justify-self: end; font: 400 1.75rem/1 "Special Gothic Expanded", sans-serif; align-self: center; }
 details.abend[open] summary::after { content: "–"; }
-details.abend summary:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .16em; }
+@media (hover: hover) { details.abend summary:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .16em; } }
 details.abend summary:focus-visible { outline-offset: -5px; box-shadow: none; }
 details.abend .innen { padding: 4px var(--rand) clamp(36px, 4.4vw, 64px); }
 details.abend .innen .text { max-width: 60ch; margin-bottom: 24px; }
 @media (prefers-reduced-motion: no-preference) {
   :root { interpolate-size: allow-keywords; }
-  details.abend::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
-  details.abend[open]::details-content { height: auto; }
+  details.abend::details-content { height: 0; overflow: clip; transition: height .22s var(--raus), content-visibility .22s allow-discrete; }
+  details.abend[open]::details-content { height: auto; transition-duration: .34s; }
 }
 
 /* Farben im Rückblick: abwechselnd dunkel und hell, das Archiv einheitlich */
@@ -143,9 +150,10 @@ details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 /* Residents */
 .residents { background: var(--schatten); color: #fff; padding: clamp(64px, 8vw, 112px) var(--rand); }
 .residents :focus-visible { outline-color: #fff; }
-.residents ul { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
+.residents ul { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.9rem, (100% - 73px) / 4)), 1fr)); gap: 40px 24px; }
+.residents li { min-width: 0; }
 .residents li img { width: 100%; }
-.residents h3 { margin-top: 16px; }
+.residents h3 { margin-top: 16px; font-size: clamp(1.0625rem, 2.1vw, 1.75rem); overflow-wrap: break-word; }
 .player { display: block; width: 100%; height: 300px; border: 0; margin-top: 16px; background: #fff; }
 .residents .knopf { margin-top: 16px; }
 .residents .hinweis { margin-top: 40px; max-width: 60ch; color: #d5dac8; }
@@ -168,6 +176,8 @@ details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 .pass h3 { margin-top: 12px; font-size: clamp(1rem, 1.3vw, 1.25rem); }
 .pass h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
 .pass h3 a:focus-visible { outline: none; box-shadow: none; }
+.pass { transition: scale .16s var(--raus); }
+.pass:has(a:active) { scale: .98; }
 .pass:has(a:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
 .pass p { margin-top: 3px; font-size: .9375rem; line-height: 1.3; }
 .pass.los { animation: schaukeln 1.5s ease-out; }
@@ -205,9 +215,11 @@ details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 .kontakt h2 { max-width: 12em; font-size: clamp(2rem, 6vw, 5rem); }
 .kontakt p { text-wrap: balance; margin-top: 18px; max-width: 44ch; font-size: 1.25rem; }
 .kontakt ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 1.25rem; font-weight: 600; }
-.kontakt li a { display: inline-block; padding: 8px 0; }
+.kontakt li { min-width: 0; }
+.kontakt li a { display: inline-block; padding: 8px 0; overflow-wrap: anywhere; }
 .kontakt :focus-visible, .kontakt + footer :focus-visible { outline-color: #fff; }
-footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: .9375rem; }
+footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40px; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: .9375rem; }
+footer > * { padding: 9px 0; }
 
 /* Große Fotos ziehen beim Scrollen ganz leicht auf */
 @media (prefers-reduced-motion: no-preference) {
@@ -232,7 +244,16 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 .awareness :focus-visible { outline-color: #fff; }
 .gross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 56px 16px; border: 0; background: #000; color: #fff; overscroll-behavior: contain; }
 .gross[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
-.gross img { width: 100%; height: 100%; object-fit: contain; }
+.gross { opacity: 0; transition: opacity .16s ease, display .16s allow-discrete, overlay .16s allow-discrete; }
+.gross[open] { opacity: 1; transition-duration: .24s; }
+@starting-style { .gross[open] { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .gross img { scale: .97; transition: scale .24s var(--raus); }
+  .gross[open] img { scale: 1; }
+  @starting-style { .gross[open] img { scale: .97; } }
+}
+a[data-bild] { cursor: zoom-in; }
+.gross img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; }
 .gross p { margin: 12px 0 0; text-align: center; max-width: 60ch; }
 .gross button { position: absolute; padding: 12px 16px; border: 0; background: #000; color: #fff; font: inherit; cursor: pointer; }
 .gross button:hover { text-decoration: underline; }
@@ -244,8 +265,8 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 @media (max-width: 760px) {
   .start header { padding-block: 10px; }
   .start header > a { display: none; }
-  nav { flex: 1; justify-content: space-between; gap: 0 clamp(7px, 3vw, 14px); font-size: clamp(.8125rem, 3.9vw, .9375rem); flex-wrap: nowrap; }
-  .anhalten { top: 52px; }
+  nav { flex: 1; justify-content: space-between; gap: 0 clamp(7px, 3vw, 14px); font-size: min(clamp(.8125rem, 3.9vw, .9375rem), 3.95vw); flex-wrap: nowrap; }
+  .anhalten { top: 48px; }
   .sticker { top: 19svh; width: 176px; }
   .unten { padding-bottom: 24px; }
   .name { font-size: 10.1vw; }
@@ -257,12 +278,15 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .awareness h2 { hyphens: manual; }
   .awareness .haltung { margin: 28px 0 44px; }
   .wir { display: block; padding-top: 64px; }
+  .wir h1, .awareness h2 { font-size: clamp(1.5rem, 7.7vw, 1.75rem); }
   .wir .text { margin: 24px 0 0; }
   .wir .zeichen { min-height: 0; padding: 60px 0; }
   .wir .zeichen img { width: 54vw; }
   .abend header { display: block; }
   .abend header > * + * { margin-top: 6px; }
-  details.abend summary { grid-template-columns: 1fr auto auto; gap: 0 14px; }
+  details.abend summary { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 14px; }
+  details.abend summary h3 { overflow-wrap: break-word; }
+  .residents .knopf { padding-inline: 14px; }
   details.abend summary h3, details.abend summary .wann { grid-column: auto; }
   details.abend summary .ort { display: none; }
   details.abend summary::after { grid-column: auto; }
@@ -274,7 +298,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
   .reihe > :nth-child(3):last-child, .reihe > :nth-child(5):last-child { flex-basis: 100%; }
   .reihe.halb { width: 100%; }
   details.abend .reihe > [style] { flex: var(--r) 1 var(--m); }
-  .residents ul { grid-template-columns: 1fr 1fr; gap: 32px 12px; }
+  .residents ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.55rem, (100% - 13px) / 2)), 1fr)); gap: 32px 12px; }
   .residents h3 { font-size: 1.0625rem; }
   .residents li:has(iframe) { grid-column: 1 / -1; }
   /* Crew am Handy: eine Leine zum Durchwischen */
@@ -335,7 +359,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 
 <main id="inhalt">
 <section class="wir">
-  <h1>BassBuben &amp;&nbsp;BassBaddies sind ein Techno-Kollektiv aus Erfurt.</h1>
+  <h1><span class="zeile">BassBuben </span><span class="zeile">&amp;&nbsp;BassBaddies </span><span class="zeile">sind ein Techno-</span><span class="zeile">Kollektiv aus Erfurt.</span></h1>
   <div class="text">
     <p>Angefangen haben wir im Juni 2025 mit einer Handvoll Leuten, einem Banner und einem Pult im Gras. Heute sind wir zu zwölft.</p>
     <p>Verdienen will daran niemand. Was reinkommt, fließt in die nächsten Raves, in Kulturprojekte und an gemeinnützige Initiativen.</p>
@@ -346,7 +370,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
 
 <!-- AWARENESS UND INKLUSION -->
 <section class="awareness" id="awareness">
-  <h2>Auf unseren Raves ist Platz für alle.<br>Für Diskriminierung nicht.</h2>
+  <h2><span class="zeile">Auf unseren Raves </span><span class="zeile">ist Platz für alle. </span><span class="zeile">Für Diskriminierung nicht.</span></h2>
   <div class="haltung">
     <p>BassBuben &amp;&nbsp;BassBaddies stehen für Inklusion und Awareness. Egal, woher du kommst, wen du liebst, welches Geschlecht du hast oder ob du mit einer Behinderung lebst: Du gehörst auf die Tanzfläche.</p>
     <p>Rassismus, Sexismus, Queerfeindlichkeit und Ableismus dulden wir nicht. Nur Ja heißt Ja. Wer Grenzen überschreitet, muss gehen.</p>
@@ -355,7 +379,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     <h3>Unser Awareness-Team ist für dich da</h3>
     <p>Dir geht es nicht gut, jemand ist dir zu nah gekommen oder du hast etwas beobachtet? Sprich Tessa, Lara oder jemanden aus der Crew an. Wir hören dir zu, glauben dir und machen nichts, was du nicht willst.</p>
     <p>Du brauchst etwas, um dabei sein zu können, zum Beispiel Infos zu Wegen, Stufen oder Toiletten? Schreib uns vorher, dann schauen wir gemeinsam, was geht.</p>
-    <a class="knopf" href="mailto:bassbuben@gmail.com?subject=Awareness">Awareness-Team schreiben</a>
+    <a class="knopf" href="mailto:bassbuben@gmail.com?subject=Awareness">Awareness-Team anschreiben</a>
   </div>
 </section>
 
@@ -779,6 +803,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     gimg.src = reihe[pos].href;
     gimg.alt = reihe[pos].querySelector('img').alt;
     gtxt.textContent = gimg.alt;
+    if (reihe.length > 1) for (const n of [1, reihe.length - 1]) new Image().src = reihe[(pos + n) % reihe.length].href; // Nachbarn vorladen
   };
   document.querySelectorAll('a[data-bild]').forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey) return;
@@ -792,6 +817,14 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     const b = e.target.closest('button');
     if (b && b.value) zeig(pos + Number(b.value));
     else if (e.target !== gimg) dlg.close();
+  });
+  // Am Handy: nach links oder rechts wischen
+  let wx = null, wy, wt;
+  dlg.addEventListener('touchstart', e => { wx = e.touches.length > 1 || (window.visualViewport && visualViewport.scale > 1.05) ? null : e.touches[0].clientX; wy = e.touches[0].clientY; wt = Date.now(); }, { passive: true });
+  dlg.addEventListener('touchend', e => {
+    if (wx === null || reihe.length < 2) return;
+    const dx = e.changedTouches[0].clientX - wx, dy = e.changedTouches[0].clientY - wy; wx = null;
+    if (Math.abs(dx) > Math.abs(dy) * 1.4 && (Math.abs(dx) > 60 || (Math.abs(dx) > 20 && Math.abs(dx) / (Date.now() - wt) > .3))) zeig(pos + (dx < 0 ? 1 : -1));
   });
   dlg.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') zeig(pos + 1);
