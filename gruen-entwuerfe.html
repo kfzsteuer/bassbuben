@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fünf Entwürfe für die grünen Flächen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Special Gothic Expanded"; src: url("fonts/special-gothic-expanded.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Special Gothic"; src: url("fonts/special-gothic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(24px, 4vw, 56px); background: #fff; color: #0f170b; font: 400 1.125rem/1.5 "Special Gothic", sans-serif; }
+h1, h2 { font-family: "Special Gothic Expanded", sans-serif; font-weight: 400; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(1.625rem, 3.4vw, 2.75rem); } h2 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+p { margin: 8px 0 0; max-width: 62ch; } ul { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 72px; }
+a { color: inherit; text-decoration: none; display: block; } a:hover h2, a:focus-visible h2 { text-decoration: underline; }
+.b { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; } figure { margin: 0; } video { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .b { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Fünf Entwürfe für die grünen Flächen</h1>
+<p>Hier siehst du kurze Clips davon. Wenn du einen anklickst, kommst du auf die ganze Seite mit dem Hintergrund bei Über uns, Awareness und Crew. Rechts am Rand springst du mit 1 bis 5 hin und her.</p>
+<ul>
+<li><a href="gruen-1.html#ueber"><h2>1. Sternenhimmel</h2><p>Die kleinen Sterne von eurem Banner funkeln ganz ruhig im Grün, ab und zu fliegt eine Sternschnuppe durch.</p><span class="b"><figure><video muted loop playsinline preload="none" poster="img/gruen-1-wir.webp" width="1080" height="644" src="video/gruen-1-wir.mp4" aria-label="Entwurf 1, Über uns"></video></figure><figure><video muted loop playsinline preload="none" poster="img/gruen-1-awareness.webp" width="1080" height="644" src="video/gruen-1-awareness.mp4" aria-label="Entwurf 1, Awareness"></video></figure></span></a></li>
+<li><a href="gruen-2.html#ueber"><h2>2. Banner-Sterne</h2><p>Die großen Sterne mit den Bögen von eurem Banner, riesig und Ton in Ton. Die Bögen kreisen langsam um den Stern.</p><span class="b"><figure><video muted loop playsinline preload="none" poster="img/gruen-2-wir.webp" width="1080" height="644" src="video/gruen-2-wir.mp4" aria-label="Entwurf 2, Über uns"></video></figure><figure><video muted loop playsinline preload="none" poster="img/gruen-2-awareness.webp" width="1080" height="644" src="video/gruen-2-awareness.mp4" aria-label="Entwurf 2, Awareness"></video></figure></span></a></li>
+<li><a href="gruen-3.html#ueber"><h2>3. Weide</h2><p>Weidenzweige hängen von oben herein und wiegen sich im Wind, wie bei eurem ersten Rave am See.</p><span class="b"><figure><video muted loop playsinline preload="none" poster="img/gruen-3-wir.webp" width="1080" height="644" src="video/gruen-3-wir.mp4" aria-label="Entwurf 3, Über uns"></video></figure><figure><video muted loop playsinline preload="none" poster="img/gruen-3-awareness.webp" width="1080" height="644" src="video/gruen-3-awareness.mp4" aria-label="Entwurf 3, Awareness"></video></figure></span></a></li>
+<li><a href="gruen-4.html#ueber"><h2>4. Wasserringe</h2><p>Feine Ringe breiten sich aus wie Tropfen auf dem See, in derselben schrägen Form wie das Oval in eurem Logo. Wer mit der Maus drüberfährt oder tippt, macht eigene.</p><span class="b"><figure><video muted loop playsinline preload="none" poster="img/gruen-4-wir.webp" width="1080" height="644" src="video/gruen-4-wir.mp4" aria-label="Entwurf 4, Über uns"></video></figure><figure><video muted loop playsinline preload="none" poster="img/gruen-4-awareness.webp" width="1080" height="644" src="video/gruen-4-awareness.mp4" aria-label="Entwurf 4, Awareness"></video></figure></span></a></li>
+<li><a href="gruen-5.html#ueber"><h2>5. Bühnenlicht</h2><p>Flache Lichtkegel schwenken langsam durch die Fläche wie Scheinwerfer an der Traverse. Bei der Crew kommen sie von oben.</p><span class="b"><figure><video muted loop playsinline preload="none" poster="img/gruen-5-wir.webp" width="1080" height="644" src="video/gruen-5-wir.mp4" aria-label="Entwurf 5, Über uns"></video></figure><figure><video muted loop playsinline preload="none" poster="img/gruen-5-awareness.webp" width="1080" height="644" src="video/gruen-5-awareness.mp4" aria-label="Entwurf 5, Awareness"></video></figure></span></a></li>
+</ul>
+<script>
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const blick = new IntersectionObserver(l => l.forEach(e => e.isIntersecting && !ruhig ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 });
+  document.querySelectorAll('video').forEach(v => blick.observe(v));
+</script>
+</body>
+</html>
