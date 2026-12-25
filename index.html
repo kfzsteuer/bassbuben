@@ -174,6 +174,30 @@ details.abend:last-of-type { border-bottom: 1px solid rgb(255 255 255 / .28); }
 @keyframes schaukeln { 15% { transform: rotate(6deg); } 38% { transform: rotate(-4.4deg); } 60% { transform: rotate(3deg); } 80% { transform: rotate(-1.6deg); } }
 @media (max-width: 1100px) { .crew ul { grid-template-columns: repeat(4, 1fr); } }
 
+/* Sternenhimmel hinter Über uns, Awareness und Crew */
+.wir, .awareness, .crew { position: relative; isolation: isolate; }
+.grund { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.grund i { position: absolute; width: var(--g); height: var(--g); margin: calc(var(--g) / -2); background: #fff; opacity: 0; clip-path: polygon(50% 0, 53% 34%, 57% 43%, 66% 47%, 100% 50%, 66% 53%, 57% 57%, 53% 66%, 50% 100%, 47% 66%, 43% 57%, 34% 53%, 0 50%, 34% 47%, 43% 43%, 47% 34%); animation: aufploppen var(--d) ease-in-out var(--v) infinite; }
+.grund i.punkt { clip-path: circle(50%); }
+.grund b { position: absolute; width: 150px; height: 1.5px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .6)); opacity: 0; animation: schnuppe var(--d) linear var(--v) infinite; }
+.grund.still *, .ruhe .grund * { animation-play-state: paused; }
+.ruhe .grund b { visibility: hidden; }
+@keyframes aufploppen {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: cubic-bezier(.3, 1.9, .5, 1); }
+  7% { opacity: var(--o); transform: scale(1); }
+  24% { opacity: calc(var(--o) * .35); transform: scale(.62); }
+  40% { opacity: var(--o); transform: scale(1.12); }
+  54% { opacity: calc(var(--o) * .4); transform: scale(.68); }
+  66% { opacity: var(--o); transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes schnuppe {
+  0% { opacity: 0; transform: rotate(var(--w)) translateX(0); }
+  1% { opacity: 1; }
+  5% { opacity: 1; }
+  7%, 100% { opacity: 0; transform: rotate(var(--w)) translateX(min(680px, 110vw)); }
+}
+
 /* Kontakt */
 .kontakt { height: 100svh; min-height: 560px; color: #fff; }
 .kontakt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(8 12 16 / .78), rgb(8 12 16 / .15) 75%); }
@@ -287,7 +311,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       <a href="#kontakt">Kontakt</a>
     </nav>
   </header>
-  <button class="anhalten" type="button">Videos anhalten</button>
+  <button class="anhalten" type="button">Bewegung anhalten</button>
   <button class="sticker" type="button" aria-label="Sticker: Nett hier. Aber waren Sie schon mal bei einem BassBuben Rave? Mit den Pfeiltasten verschieben."><img src="img/sticker.svg" width="1000" height="600" alt="" draggable="false"></button>
   <div class="unten">
     <p class="name">BassBuben<br>&amp; BassBaddies</p>
@@ -694,7 +718,7 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
       v.play().then(() => v.classList.add('laeuft')).catch(() => {});
     } else v.pause();
   };
-  const schild = () => { knopf.textContent = an ? 'Videos anhalten' : 'Videos abspielen'; };
+  const schild = () => { knopf.textContent = an ? 'Bewegung anhalten' : 'Bewegung abspielen'; };
   const blick = new IntersectionObserver(l => l.forEach(e => {
     const v = e.target.matches('.film') ? e.target : e.target.querySelector('.film');
     if (e.isIntersecting) {
@@ -779,6 +803,58 @@ footer { background: var(--schatten); color: #fff; padding: 24px var(--rand) 40p
     p.addEventListener('pointerenter', () => p.classList.add('los'));
     p.addEventListener('animationend', () => p.classList.remove('los'));
   });
+
+  // Sternenhimmel: läuft nur, solange man die Fläche sieht, und hält mit dem Knopf oben an
+  const wurf = (a, b) => a + (b - a) * Math.random();
+  const sichtbar = new IntersectionObserver(l => l.forEach(e => e.target.firstElementChild.classList.toggle('still', !e.isIntersecting)), { rootMargin: '60px' });
+  document.querySelectorAll('.wir, .awareness, .crew').forEach(flaeche => {
+    const grund = document.createElement('div');
+    let w = 0, h = 0, belegt = [], himmel = [];
+    grund.className = 'grund still'; grund.setAttribute('aria-hidden', 'true');
+    flaeche.prepend(grund); sichtbar.observe(flaeche);
+    // Freien Platz suchen: Text, Bilder, Knöpfe und Logo bleiben frei
+    const setzen = (stern, g) => {
+      for (let v = 0; v < 30; v++) {
+        const x = wurf(0, w), y = wurf(0, h), a = g / 2 + 8;
+        if (belegt.some(b => x > b[0] - a && x < b[2] + a && y > b[1] - a && y < b[3] + a)) continue;
+        stern.style.left = x / w * 100 + '%'; stern.style.top = y / h * 100 + '%';
+        return true;
+      }
+    };
+    const ansetzen = schnuppe => { schnuppe.style.left = wurf(-5, 55) + '%'; schnuppe.style.top = wurf(2, 60) + '%'; schnuppe.style.setProperty('--w', wurf(16, 32) + 'deg'); };
+    const streuen = () => {
+      const R = flaeche.getBoundingClientRect(); w = R.width; h = R.height;
+      belegt = [...flaeche.querySelectorAll('h1, h2, h3, p, figure, .zeichen, .knopf, .pass')].map(e => {
+        let k = e.getBoundingClientRect(), oben = k.top, unten = k.bottom;
+        if (e.matches('h1, h2, h3, p')) { const t = document.createRange(); t.selectNodeContents(e); k = t.getBoundingClientRect(); oben = k.top; unten = k.bottom; }
+        if (e.matches('.zeichen')) k = e.firstElementChild.getBoundingClientRect();
+        return [k.left - R.left, oben - R.top, k.right - R.left, unten - R.top];
+      });
+      grund.textContent = ''; himmel = [];
+      for (let n = Math.round(w * h / 15500); n > 0; n--) {
+        const art = Math.random(), g = art < .4 ? wurf(2.5, 4) : art < .87 ? wurf(9, 17) : wurf(28, 60), stern = document.createElement('i'), d = wurf(6, 11), v = wurf(0, d);
+        if (art < .4) stern.className = 'punkt';
+        stern.style.cssText = `--g:${g}px;--o:${g > 20 ? wurf(.24, .36) : wurf(.45, .75)};--d:${d}s;--v:${-v}s`;
+        if (setzen(stern, g)) { grund.append(stern); himmel.push({ el: stern, g, d, v }); }
+      }
+      for (const [d, v] of [[15, 13], [21, 11]]) {
+        const schnuppe = document.createElement('b');
+        schnuppe.style.cssText = `--d:${d}s;--v:${-v}s`; ansetzen(schnuppe); grund.append(schnuppe); himmel.push({ el: schnuppe, d, v });
+      }
+    };
+    // Solange ein Stern gerade weg ist, bekommt er einen neuen Platz. Einmal pro Sekunde für alle, das spart Rechenleistung
+    setInterval(() => {
+      if (!an || grund.classList.contains('still')) return;
+      himmel.filter(o => {
+        o.uhr ||= o.el.getAnimations()[0]; if (!o.uhr) return;
+        const t = (o.uhr.currentTime / 1000 + o.v) / o.d, runde = Math.floor(t);
+        return runde !== o.runde && t - runde > (o.g ? .76 : .1) && (o.runde = runde, true);
+      }).forEach(o => o.g ? setzen(o.el, o.g) : ansetzen(o.el));
+    }, 1000);
+    document.fonts.ready.then(() => new ResizeObserver(() => { if (Math.abs(flaeche.offsetWidth - w) > 1 || Math.abs(flaeche.offsetHeight - h) > 40) streuen(); }).observe(flaeche));
+  });
+  const ruhe = () => document.documentElement.classList.toggle('ruhe', !an);
+  knopf.addEventListener('click', ruhe); ruhe();
 </script>
 </body>
 </html>
